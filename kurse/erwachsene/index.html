@@ -2,19 +2,17 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibe Lernkurs für Teams</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Lernkurs</title>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<style>body{margin:0;background:#fff;}</style>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#12100f;}</style>
 </head>
 <body>
 <div id="root"></div>
-<noscript><p style="padding:2em;font-family:sans-serif">Dieser Kurs benötigt JavaScript. Bitte aktiviere JavaScript im Browser.</p></noscript>
+<noscript>Dieser Kurs benötigt JavaScript.</noscript>
 <script>
-if (!window.React || !window.ReactDOM) {
-  document.getElementById("root").innerHTML = '<p style="padding:2em;font-family:sans-serif;color:#B00">React konnte nicht geladen werden (unpkg.com blockiert?). Prüfe deine Internetverbindung oder Netzwerkeinschränkungen.</p>';
-}
+window.addEventListener('error', function(e){ var r=document.getElementById('root'); if(r&&!r.hasChildNodes()){r.innerHTML='<div style="color:#F5F2F0;padding:2rem;font-family:sans-serif">Der Kurs konnte nicht geladen werden. Bitte Seite neu laden (Strg+F5).</div>';} });
 </script>
 <script>
 const {
@@ -31,13 +29,16 @@ const MODULES = [{
   intro: "Was ist Vibe und welche Bereiche gibt es?",
   lessons: [{
     heading: "Was ist Vibe?",
-    body: ["Vibe (früher Le Chat) ist der KI-Assistent von Mistral AI. Er läuft im Browser unter chat.mistral.ai, als Desktop-App für macOS und Windows sowie als mobile App für iOS und Android.", "Mit demselben Konto sind alle Chats und Einstellungen auf allen Geräten synchron. Das hier ist Vibe Work: der Modus für Fragen und mehrstufige Aufgaben mit Werkzeugen wie Websuche, Canvas, Dateien und Connectors."]
+    body: ["Vibe (früher Le Chat) ist der KI-Assistent von Mistral AI. Er läuft im Browser unter chat.mistral.ai, als Desktop-App für macOS und Windows sowie als mobile App für iOS und Android.", "Mit demselben Konto sind alle Chats und Einstellungen auf allen Geräten synchron. Das hier ist Vibe Work: der Modus für Fragen und mehrstufige Aufgaben mit Werkzeugen wie Websuche, Canvas, Dateien und Connectors.", "Hinter Vibe stehen große Sprachmodelle (z. B. die Modellfamilie von Mistral). Man spricht im Alltag einfach vom 'KI-Assistenten', gemeint ist immer: ein Programm, das Sprache versteht, Texte und Code erzeugt und dabei Werkzeuge benutzen kann."]
   }, {
     heading: "Work, Code und Chat",
-    body: ["Work: der Alltag-Modus für Fragen, Recherche, Dokumente, Tabellen und Aufgaben mit Werkzeugen.", "Code: der Modus für Softwareprojekte (Desktop-App, CLI, VS-Code-Erweiterung, Vibe Code Web). Einsteiger ohne Installation nutzen Vibe Code Web im Code-Tab.", "Chat ist der Alt-Modus; seine Funktionen sind in Work aufgegangen. Agents heißen jetzt Skills, Memories heißen Knowledge."]
+    body: ["Work: der Alltag-Modus für Fragen, Recherche, Dokumente, Tabellen und Aufgaben mit Werkzeugen.", "Code: der Modus für Softwareprojekte (Desktop-App, CLI, VS-Code-Erweiterung, Vibe Code Web). Einsteiger ohne Installation nutzen Vibe Code Web im Code-Tab.", "Chat ist der Alt-Modus; seine Funktionen sind in Work aufgegangen. Agents heißen jetzt Skills, Memories heißen Knowledge.", "Die Modi greifen auf dieselben Modelle und denselben Kontext zu: Wer in Work fragt, bekommt dieselbe Qualität wie in Chat, nur mit mehr Werkzeugen und Struktur."]
   }, {
     heading: "Die Benutzeroberfläche",
     body: ["Web-Seitenleiste: Neuer Chat, Kontext (Skills, Knowledge, Connectors, Libraries, Anweisungen), Geplant, Projekte und die Chat-Historie.", "Im Eingabefeld: das Plus-Menü (Dateien, Skills, Connectors, Tools, Projekte, Libraries), tippe / oder @ für Skills, das Mikrofon für Diktieren. Suche mit Strg/Cmd+K."]
+  }, {
+    heading: "Der Werkzeugkasten: Canvas, Suche, Dateien",
+    body: ["Canvas: Dokumente, Tabellen, Präsentationen und Code werden als separate, editierbare Artefakte neben dem Chat geöffnet und lassen sich exportieren (je nach Typ als PDF, Word, PowerPoint, Excel oder Markdown).", "Websuche mit Quellenlinks, Bildersuche und das Öffnen eingesendeter Links gehören zum Alltag. Vibe entscheidet selbst, wann eine Suche nötig ist, man kann sie aber auch ausdrücklich verlangen ('Suche aktuelle Zahlen zu...').", "Wichtig für den Einstieg: Niemand muss alles kennen. Natürliche Sprache reicht; die Werkzeuge kommen ins Spiel, wenn man sie braucht. Wer den Werkzeugkasten grob kennt, weiß später, wonach man fragen kann."]
   }],
   tip: "Tipp: Im Chat-Menü (…) findest du Umbenennen, Teilen, Anheften, Archivieren und Verschieben in ein Projekt.",
   quiz: [{
@@ -50,6 +51,11 @@ const MODULES = [{
     options: ["Nur in der Desktop-App", "Gar nicht", "Automatisch mit demselben Konto überall"],
     correct: 2,
     explain: "Web, Desktop und Mobile teilen dieselben Chats, ausgenommen temporäre Chats."
+  }, {
+    q: "Was ist ein Canvas?",
+    options: ["Ein separates, editierbares Artefakt neben dem Chat, mit Export in übliche Formate", "Ein Fehlerbildschirm bei Überlastung", "Eine Art verschlüsselter Cloud-Speicher"],
+    correct: 0,
+    explain: "Canvas = Dokumente, Tabellen, Folien, Code und mehr, direkt bearbeitbar und exportierbar."
   }]
 }, {
   id: "m2",
@@ -58,13 +64,16 @@ const MODULES = [{
   intro: "Effizient fragen, Dateien nutzen, Ergebnisse festhalten.",
   lessons: [{
     heading: "Gute Prompts schreiben",
-    body: ["Je konkreter, desto besser: nenne Ziel, Zielgruppe, Format und Umfang. Beispiel statt: 'Schreib was über Q3' besser: 'Fasse die Umsatzzahlen aus der Datei q3.xlsx in 5 Bullet-Points für die Geschäftsführung zusammen.'", "Vibe reagiert auf Rückfragen: Iteriere im selben Chat, statt alles neu zu formulieren. Bei mehrstufigen Aufgaben einfach den nächsten Schritt bitten."]
+    body: ["Je konkreter, desto besser: nenne Ziel, Zielgruppe, Format und Umfang. Beispiel statt: 'Schreib was über Q3' besser: 'Fasse die Umsatzzahlen aus der Datei q3.xlsx in 5 Bullet-Points für die Geschäftsführung zusammen.'", "Vibe reagiert auf Rückfragen: Iteriere im selben Chat, statt alles neu zu formulieren. Bei mehrstufigen Aufgaben einfach den nächsten Schritt bitten.", "Kontext mitgeben zahlt sich aus: relevante Hintergrundinfos, Beispiele für den gewünschten Stil ('so wie dieser Absatz') und die Nennung von Ausnahmen ('ohne rechtliche Bewertung'). Das Modell kann nicht erraten, was du im Kopf hast."]
   }, {
     heading: "Dateien und Dokumente",
-    body: ["Über das Plus-Menü oder Drag-and-drop: PDF, Word, PowerPoint, Excel/CSV, Bilder, Text, Code, E-Mails. Video wird nicht unterstützt, aber Audio-Transkripte ja.", "Dokumente, Folien und Tabellen werden im Canvas geöffnet und können dort bearbeitet und exportiert werden (PowerPoint, PDF, Markdown, Excel)."]
+    body: ["Über das Plus-Menü oder Drag-and-drop: PDF, Word, PowerPoint, Excel/CSV, Bilder, Text, Code, E-Mails. Video wird nicht unterstützt, aber Audio-Transkripte ja.", "Dokumente, Folien und Tabellen werden im Canvas geöffnet und können dort bearbeitet und exportiert werden (PowerPoint, PDF, Markdown, Excel).", "Große Dateien: Vibe liest auch lange Dokumente und beantwortet Fragen dazu ('Was steht in Kapitel 4 zum Rücktrittsrecht?'). Bei sehr umfangreichen Beständen lohnt sich eine Library (Modul 4)."]
   }, {
     heading: "Websuche und Links",
-    body: ["Vibe durchsucht das Web automatisch, wenn es nötig ist, und öffnet eingefügte Links (ohne Logins oder Bezahlschranken).", "Für tiefe Recherche gibt es den Skill /deep-research: er liefert ausführliche, quellengestützte Berichte."]
+    body: ["Vibe durchsucht das Web automatisch, wenn es nötig ist, und öffnet eingefügte Links (ohne Logins oder Bezahlschranken).", "Für tiefe Recherche gibt es den Skill /deep-research: er liefert ausführliche, quellengestützte Berichte.", "Quellen prüfen bleibt deine Aufgabe: Bei Zahlen, Zitaten und aktuellen Ereignissen kurz gegen die verlinkte Quelle halten. Modellwissen kann veraltet sein, Suchergebnisse können falsch einordnen."]
+  }, {
+    heading: "Ergebnisse sichern und weitergeben",
+    body: ["Chats bleiben zwar erhalten, aber wichtige Ergebnisse gehören in eigene Dateien. Auf Wunsch wandelt Vibe direkt um: 'Mach daraus einen einseitigen Bericht als Word-Dokument' oder 'Als fertige Mail formulieren'.", "Teilen erstellt eine schreibgeschützte Momentaufnahme für andere. Für gemeinsames Weiterarbeiten exportiert man das Artefakt und verteilt es über die üblichen Kanäle (Drive, SharePoint, Mail-Anhang).", "Projekte helfen beim Aufräumen: Zusammengehörige Chats, Dateien und Ergebnisse zu einem Thema an einem Ort sammeln, statt in der Historie zu graben."]
   }],
   tip: "Tipp: Spracheingabe (Diktieren) über das Mikrofon funktioniert in vielen Sprachen und auf allen Plänen.",
   quiz: [{
@@ -77,6 +86,11 @@ const MODULES = [{
     options: ["/deep-research", "Eine neue Tabelle", "Ein temporärer Chat"],
     correct: 0,
     explain: "/deep-research (oder einfach 'ausführliche Recherche') aktiviert den Research-Skill."
+  }, {
+    q: "Du brauchst ein Protokoll als Word-Datei. Was ist der kürzeste Weg?",
+    options: ["Screenshots aus dem Chat zusammenkopieren", "Vibe bitten, den Inhalt als Dokument-Canvas zu erstellen, prüfen und als Word exportieren", "Alles handschriftlich neu tippen"],
+    correct: 1,
+    explain: "Vom Chat zum editierbaren Canvas zum Export ist der Standardweg. Danach immer gegenlesen."
   }]
 }, {
   id: "m3",
@@ -92,6 +106,9 @@ const MODULES = [{
   }, {
     heading: "Guter Skill vs. schlechter Skill",
     body: ["Gut: stabiler, wiederholbarer Ablauf mit klarem Ziel, Format und Kontext (z. B. Berichtsformat, Ton, Checklisten).", "Wenig sinnvoll: einmalige Aufgaben oder isolierte Fakten. Dafür reichen normale Chats oder Knowledge."]
+  }, {
+    heading: "Skills im Team entwickeln und pflegen",
+    body: ["Sinnvolle Skills beschreiben, was sie tun, was sie NICHT tun und in welchem Format sie antworten. Je klarer die Grenzen, desto verlässlicher das Ergebnis.", "Fehler im Skill-Output nicht still beheben, sondern den Skill selbst verbessern ('Passe den Skill an: Abschnitt X gehört immer dazu'). So werden Abläufe mit jedem Einsatz besser.", "Im Team empfiehlt sich ein kleiner Skill-Katalog: wenige, gepflegte Skills mit sprechenden Namen (z. B. /wochenbericht) statt vieler halbfertiger Varianten. Wer einen Skill neu baut, schaut zuerst, ob es ihn schon gibt."]
   }],
   tip: "Tipp: Für das Team gemeinsam genutzte Abläufe einmal definieren und als Skill im Kontext bereitstellen.",
   quiz: [{
@@ -104,6 +121,11 @@ const MODULES = [{
     options: ["Ein wöchentlicher Report im festen Format", "Eine einmalige Übersetzung", "Eine wiederholte Datenbereinigung"],
     correct: 1,
     explain: "Einmalige Aufgaben brauchen keinen Skill."
+  }, {
+    q: "Ein Skill liefert regelmäßig ein Detail falsch. Was ist der beste Hebel?",
+    options: ["Jedes Mal manuell korrigieren und nichts ändern", "Den Skill selbst anpassen, damit der Ablauf dauerhaft besser wird", "Den Skill löschen und nie wieder verwenden"],
+    correct: 1,
+    explain: "Skills sind gelebte Prozesse: Rückmeldung fließt zurück in den Skill, nicht in Einzelchats."
   }]
 }, {
   id: "m4",
@@ -119,6 +141,9 @@ const MODULES = [{
   }, {
     heading: "Projekte und Libraries",
     body: ["Projekte (Projekte > Neues Projekt) bündeln Chats, Dateien und Anweisungen zu einem Thema, z. B. 'Kampagne Herbst'.", "Libraries (Kontext > Libraries) sind Wissenssammlungen, die per Plus-Menü > Libraries an einen Chat angehängt werden."]
+  }, {
+    heading: "Was gehört wohin? Eine Entscheidungshilfe",
+    body: ["Dauerhaft und persönlich (Vorlieben, Standards, laufende Projekte): Knowledge und Anweisungen. Beispiel: 'Merke: Ich bevorzuge knappe Antworten, du-Form.'", "Dokumentensammlungen, die oft durchsucht werden (Richtlinien, Verträge, Handbücher): Libraries. Beispiel: eine Library 'AGBs 2026' für Fragen zu Vertragsklauseln.", "Ein Thema mit vielen zusammengehörigen Chats und Dateien: ein Projekt. Faustregel: Knowledge = Fakten über mich und meinen Alltag, Library = Dokumente zum Nachschlagen, Projekt = Arbeitsordner für ein Vorhaben.", "Was NICHT hineingehört: sensible Daten (Kundendaten, Gesundheitsdaten, Geschäftsgeheimnisse) gehören in keinen dieser Speicher, siehe Modul 6."]
   }],
   tip: "Tipp: Für Teamstandards (Tonalität, Layouts, Begriffe) lohnt sich eine gemeinsame Library statt viele Einzel-Chats.",
   quiz: [{
@@ -131,6 +156,11 @@ const MODULES = [{
     options: ["Zum Archivieren alter Chats", "Zum Bündeln von Chats, Dateien und Anweisungen pro Thema", "Zum Verwalten von API-Keys"],
     correct: 1,
     explain: "Ein Projekt hält alles zu einem Thema zusammen, inklusive eigener Anweisungen."
+  }, {
+    q: "Wohin gehört eine Sammlung von Firmen-Richtlinien, die oft befragt wird?",
+    options: ["In eine Library", "In Knowledge", "In den Chat-Titel"],
+    correct: 0,
+    explain: "Libraries sind Wissenssammlungen: Dokumente rein, per Plus-Menü an den Chat anhängen."
   }]
 }, {
   id: "m5",
@@ -146,6 +176,9 @@ const MODULES = [{
   }, {
     heading: "Workflows (Studio-Automatisierungen)",
     body: ["Über das Plus-Menü > Workflows erreicht man Automatisierungen, die die Organisation in Studio veröffentlicht hat, z. B. genehmigte Datenpipelines.", "Das ist die Brücke zwischen Vibe und den firmeneigenen Prozessen."]
+  }, {
+    heading: "MCP: Wenn es keinen fertigen Connector gibt",
+    body: ["MCP (Model Context Protocol) ist ein offener Standard, mit dem KI-Assistenten externe Werkzeuge und Datenquellen anbinden. Vereinfacht: ein Stecksystem für Connectors.", "Der Nutzen im Alltag: Interne Systeme (z. B. eigenes CRM, Ticketsystem, Datenbank) lassen Vibe dadurch sicher erreichen, ohne dass jemand Ergebnisse manuell hin- und herkopiert.", "Was man wissen sollte: Jeder selbst angebundene MCP-Server sollte geprüft und mit klaren Rechten ausgestattet sein. Weniger Rechte sind besser; sensible Zugriffe gehören in IT-Verantwortung."]
   }],
   tip: "Tipp: Regelmäßige Zusammenfassungen (Mail-Digest, Wochenbericht) sind der beliebteste Einstieg in geplante Aufgaben.",
   quiz: [{
@@ -158,6 +191,11 @@ const MODULES = [{
     options: ["Einfach im Chat wünschen: 'jeden Montag um 9...'", "Nur über den API-Schlüssel", "Über den Papierkorb"],
     correct: 0,
     explain: "Vibe legt die Aufgabe direkt an, alternativ über Geplant > Neue Aufgabe."
+  }, {
+    q: "Was ist MCP im Kontext von Connectors?",
+    options: ["Ein neuer Chat-Modus", "Ein offener Standard, um externe Systeme und Werkzeuge an KI-Assistenten anzubinden", "Ein Dateiformat für Präsentationen"],
+    correct: 1,
+    explain: "MCP = Model Context Protocol, der offene Standard für eigene Connector-Anbindungen."
   }]
 }, {
   id: "m6",
@@ -173,6 +211,9 @@ const MODULES = [{
   }, {
     heading: "Team-Praxis: Lernpfad",
     body: ["Woche 1: Grundlagen und Prompts (Module 1-2). Woche 2: Skills und Knowledge für Teamstandards (Module 3-4). Woche 3: Connectors und Automatisierung (Modul 5). Woche 4: Datenschutz und ein gemeinsamer Skill-Katalog.", "Empfehlung: eine gemeinsame Library mit Begriffen, Tonalität und Berichtsformaten, damit jeder im Team konsistente Ergebnisse erhält."]
+  }, {
+    heading: "Pläne im Überblick",
+    body: ["Free: der Einstieg mit den Kernfunktionen und Nutzungslimits im Tages-/Monatsrhythmus, für den privaten Alltag oft ausreichend.", "Pro: deutlich höhere Limits und Komfortfunktionen für Vielnutzer, geeignet, wenn Vibe zum täglichen Werkzeug wird.", "Team und Enterprise: Verwaltung mehrerer Nutzer, Organisation-Einstellungen (z. B. standardmäßig kein Training mit Firmendaten, zentrale Steuerung von Connectors) und Admin-Kontrolle. Pläne und Details ändern sich: aktuelle Infos stehen immer unter mistral.ai und in den App-Einstellungen."]
   }],
   tip: "Tipp: Bei Problemen zuerst neu laden, ab- und wieder anmelden, dann Hilfe über das Kontomenü > Support.",
   quiz: [{
@@ -185,6 +226,11 @@ const MODULES = [{
     options: ["Nur als Screenshot", "Als PowerPoint (.pptx)", "Gar nicht"],
     correct: 1,
     explain: "Präsentationen im Canvas exportieren als PowerPoint-Datei."
+  }, {
+    q: "Was zeichnet Team-/Enterprise-Pläne gegenüber dem Privatgebrauch aus?",
+    options: ["Nur einen dunkleren Hintergrund", "Verwaltung mehrerer Nutzer und Organisations-Einstellungen, z. B. kein Training mit Firmendaten", "Man muss weniger auf Datenschutz achten"],
+    correct: 1,
+    explain: "Organisations-Features: Nutzerverwaltung, zentrale Steuerung, standardmäßiger Trainingsopt-out. Datenschutzregeln gelten trotzdem."
   }]
 }, {
   id: "m7",
@@ -200,6 +246,9 @@ const MODULES = [{
   }, {
     heading: "Regeln für den sicheren Umgang",
     body: ["Prinzip 'Vertrauen ist gut, Prüfen ist besser': Jedes Ergebnis, das nach außen geht (Kunden, Vorgesetzte, Veröffentlichung), wird von einem Menschen gegengelesen.", "Daten minimieren: Nur das nötigste in den Chat, personenbezogene Daten anonymisieren. Interne Leitlinien und Datenschutzregeln der Organisation haben Vorrang.", "Transparenz: Im Team klären, wann KI eingesetzt wurde, und Ergebnisse kenntlich machen, wo es erwartet wird."]
+  }, {
+    heading: "KI im Team verantwortlich einführen",
+    body: ["Eine kurze Team-Vereinbarung ist der wirksamste Schutz: Was darf in den Chat? Was wird immer geprüft? Wer entscheidet über neue Connectors? Ein paar Zeilen reichen, siehe unten.", "Rollen klären: Jedes Ergebnis hat einen menschlichen Verantwortlichen. 'Die KI hat das geschrieben' ist keine Erklärung, wenn es um Zahlen, Verträge oder Kundenkontakte geht.", "Lernen statt verbieten: Wer KI nutzt, soll sie auch verstehen. Regelmäßig kurz austauschen, was gut klappt und wo es Fehler gab, so entsteht gesundes Vertrauen statt blinder Angst oder blinder Euphorie."]
   }],
   tip: "Tipp: Eine kurze Team-Vereinbarung ('Was darf in den Chat?', 'Was wird immer geprüft?') verhindert die häufigsten Fehler von Anfang an.",
   quiz: [{
@@ -212,6 +261,11 @@ const MODULES = [{
     options: ["Einfach hochladen und verarbeiten lassen", "Nie in normale Chats eingeben, nur anonymisiert oder mit organisatorischer Freigabe", "Vibe fragt schon von selbst nach"],
     correct: 1,
     explain: "Vertrauliche Daten gehören nicht in den Chat. Anonymisieren oder klare Regeln der Organisation einhalten."
+  }, {
+    q: "Wer ist für ein KI-gestütztes Ergebnis verantwortlich, das an einen Kunden geht?",
+    options: ["Der KI-Anbieter", "Niemand, es war ja automatisch", "Der Mensch, der das Ergebnis freigegeben und verwendet hat"],
+    correct: 2,
+    explain: "Verantwortung lässt sich nicht an ein Werkzeug delegieren. Prüfen und Abgeben bleibt menschlich."
   }]
 }];
 
@@ -680,8 +734,6 @@ function ModuleView({
     }
   }, index + 1 === total ? "Kurs beenden" : "Nächstes Modul →")));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
-
 </script>
 </body>
 </html>
