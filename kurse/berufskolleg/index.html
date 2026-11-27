@@ -2,69 +2,64 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KI-Lernkurs Berufskolleg Erkelenz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Lernkurs</title>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<style>body{margin:0;background:#fff;}</style>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#12100f;}</style>
 </head>
 <body>
 <div id="root"></div>
-<noscript><p style="padding:2em;font-family:sans-serif">Dieser Kurs benötigt JavaScript. Bitte aktiviere JavaScript im Browser.</p></noscript>
+<noscript>Dieser Kurs benötigt JavaScript.</noscript>
 <script>
-if (!window.React || !window.ReactDOM) {
-  document.getElementById("root").innerHTML = '<p style="padding:2em;font-family:sans-serif;color:#B00">React konnte nicht geladen werden (unpkg.com blockiert?). Prüfe deine Internetverbindung oder Netzwerkeinschränkungen.</p>';
-}
+window.addEventListener('error', function(e){ var r=document.getElementById('root'); if(r&&!r.hasChildNodes()){r.innerHTML='<div style="color:#F5F2F0;padding:2rem;font-family:sans-serif">Der Kurs konnte nicht geladen werden. Bitte Seite neu laden (Strg+F5).</div>';} });
 </script>
 <script>
 const {
   useState,
   useEffect
 } = React;
-
-/* ============ Bildungsgänge ============ */
-
 const GAENGE = [{
   id: "ava",
   name: "Ausbildungsvorbereitung (AVB / BVB)",
   emoji: "🌱",
-  examples: ["Orientierung: Vibe hilft, Berufe zu vergleichen ('Was macht ein Anlagenmechaniker SHK täglich?'), Ausbildungswege zu verstehen und passende Stärken zu entdecken.", "Bewerbungen Schritt für Schritt: Von der Liste deiner Stärken über das Anschreiben bis zum Übungsinterview ('Stell mir Fragen, wie ein Ausbildungsbetrieb sie stellt').", "Basics für den Start: Deutsch und Mathe auffrischen ('Erklär mir Bruchrechnen mit Beispielen'), Formulare und offizielle Briefe verstehen, sicher am Computer werden."],
+  examples: ["Orientierung: Vibe hilft, Berufe zu vergleichen ('Was macht ein Anlagenmechaniker SHK täglich?'), Ausbildungswege zu verstehen und passende Stärken zu entdecken.", "Bewerbungen Schritt für Schritt: Von der Liste deiner Stärken über das Anschreiben bis zum Übungsinterview ('Stell mir Fragen, wie ein Ausbildungsbetrieb sie stellt').", "Basics für den Start: Deutsch und Mathe auffrischen ('Erklär mir Bruchrechnen mit Beispielen'), Formulare und offizielle Briefe verstehen, sicher am Computer werden.", "Alltagstraining für den Ernstfall: Vibe simuliert schwierige Situationen, z. B. ein Vorstellungsgespräch mit kritischen Fragen oder ein Telefonat mit einem Betrieb. Du übst so oft, wie du willst, ohne Angst vor Fehlern."],
   tip: "Vibe kennt die Welt der Ausbildung wirklich gut: Stell ihm alle Fragen, die du dich bei Betrieben nicht zu fragen traust. Übung macht den Meister."
 }, {
   id: "berufsschule",
   name: "Berufsschule / Ausbildung",
   emoji: "🔧",
-  examples: ["Berichtsheft: Vibe hilft, deine Ausbildungsnachweise verständlich zu formulieren. Dein Inhalt, deine Erfahrungen, nur der Feinschliff kommt von KI.", "Im Betrieb: Arbeitsanweisungen zusammenfassen, technische Handbücher erklären lassen, E-Mails an Kundinnen und Kunden professionell formulieren.", "Prüfungsvorbereitung (Teil 1 und Teil 2): Vibe erstellt aus deinen Notizen Übungsaufgaben und prüft deine Antworten."],
+  examples: ["Berichtsheft: Vibe hilft, deine Ausbildungsnachweise verständlich zu formulieren. Dein Inhalt, deine Erfahrungen, nur der Feinschliff kommt von KI.", "Im Betrieb: Arbeitsanweisungen zusammenfassen, technische Handbücher erklären lassen, E-Mails an Kundinnen und Kunden professionell formulieren.", "Prüfungsvorbereitung (Teil 1 und Teil 2): Vibe erstellt aus deinen Notizen Übungsaufgaben und prüft deine Antworten.", "Fachrechnen verstehen: Vibe zeigt dir Rechenwege Schritt für Schritt ('Rechne mir diese Leistungsberechnung vor und erkläre jeden Schritt'), damit du in der Prüfung selbst rechnen kannst."],
   tip: "Viele Betriebe nutzen bereits KI-Tools. Wer im Ausbildungsbetrieb souverän damit umgeht, macht sich einen Namen."
 }, {
   id: "bfs1",
   name: "Berufsfachschule BFS1 (1-jährig)",
   emoji: "🔍",
-  examples: ["Berufsorientierung: Vibe erklärt dir Berufe verständlich ('Was macht eine Pflegefachkraft täglich?') und hilft, Berufe zu vergleichen, die zu deinen Stärken passen.", "Abschluss stärken: Grundlagen in Deutsch und Mathe auffrischen ('Erklär mir Textaufgaben Schritt für Schritt'), Vorbereitung auf die Abschlussprüfungen zum Hauptschulabschluss.", "Praktikum und Bewerbung: Praktikumsberichte gliedern und formulieren, Bewerbungsschreiben für deinen Wunschberuf Schritt für Schritt aufbauen und üben."],
+  examples: ["Berufsorientierung: Vibe erklärt dir Berufe verständlich ('Was macht eine Pflegefachkraft täglich?') und hilft, Berufe zu vergleichen, die zu deinen Stärken passen.", "Abschluss stärken: Grundlagen in Deutsch und Mathe auffrischen ('Erklär mir Textaufgaben Schritt für Schritt'), Vorbereitung auf die Abschlussprüfungen zum Hauptschulabschluss.", "Praktikum und Bewerbung: Praktikumsberichte gliedern und formulieren, Bewerbungsschreiben für deinen Wunschberuf Schritt für Schritt aufbauen und üben.", "Lernpläne, die zu dir passen: Vibe erstellt aus deinen Notizen und deiner verfügbaren Zeit einen Wochenplan ('3 Lernstunden pro Woche, Schwerpunkt Mathe') und baut dir Karteikarten zum Selbsttesten."],
   tip: "BFS1 ist dein Sprungbrett: Nutze Vibe, um Berufe zu erkunden und die Grundlagen sicher zu machen. Wer hier durchstartet, hat später die besten Karten."
 }, {
   id: "bfs2",
   name: "Berufsfachschule BFS2 (1-jährig)",
   emoji: "🧰",
-  examples: ["Fachliches Vertiefen: Vibe erklärt dir den Wortschatz und die Zusammenhänge deines Berufsfelds (z. B. Technik, Wirtschaft, Gesundheit) mit klaren Beispielen und Übungsaufgaben.", "Prüfungen und Abschluss: Vorbereitung auf die Prüfungen und den angestrebten Abschluss ('Stell mir Prüfungsfragen zu diesem Thema') sowie Planung des nächsten Schritts: Ausbildung oder weiterführende Schule.", "Projekte und Präsentationen: Gliederungen entwickeln, Referate strukturieren und deine Folien vorab prüfen lassen, bevor du vor der Klasse stehst."],
+  examples: ["Fachliches Vertiefen: Vibe erklärt dir den Wortschatz und die Zusammenhänge deines Berufsfelds (z. B. Technik, Wirtschaft, Gesundheit) mit klaren Beispielen und Übungsaufgaben.", "Prüfungen und Abschluss: Vorbereitung auf die Prüfungen und den angestrebten Abschluss ('Stell mir Prüfungsfragen zu diesem Thema') sowie Planung des nächsten Schritts: Ausbildung oder weiterführende Schule.", "Projekte und Präsentationen: Gliederungen entwickeln, Referate strukturieren und deine Folien vorab prüfen lassen, bevor du vor der Klasse stehst.", "Entscheidungshilfe für danach: Vibe vergleicht deine Möglichkeiten ('Fachkraft werden, BFS plus angeschlossen oder direkt in Ausbildung?'), listet Vor- und Nachteile und bereitet dich auf Beratungsgespräche vor."],
   tip: "Nutze den Vorbereitungskopf von Vibe: Was du in BFS2 an Grundlagen und Präsentationsstärke aufbaust, zahlt sich in Ausbildung und Bewerbung doppelt aus."
 }, {
   id: "fos",
   name: "Fachoberschule (FOS)",
   emoji: "📐",
-  examples: ["Facharbeit: Recherche strukturieren, Quellen bewerten, Gliederungen entwickeln. Wichtig: KI-Nutzung mit deiner Lehrkraft klären und kenntlich machen.", "Mathematik und Naturwissenschaften: Rechenschritte erklären lassen, Übungsaufgaben generieren, Fehler analysieren.", "Praktikumsbericht: Struktur und Feedback, nicht das Schreiben selbst."],
+  examples: ["Facharbeit: Recherche strukturieren, Quellen bewerten, Gliederungen entwickeln. Wichtig: KI-Nutzung mit deiner Lehrkraft klären und kenntlich machen.", "Mathematik und Naturwissenschaften: Rechenschritte erklären lassen, Übungsaufgaben generieren, Fehler analysieren.", "Praktikumsbericht: Struktur und Feedback, nicht das Schreiben selbst.", "Englisch auf Prüfungsniveau: Vibe korrigiert deine Texte und erklärt jede Änderung ('Warum ist dieser Satz grammatikalisch falsch?'), statt nur die richtige Version zu zeigen. So bleibt der Lerneffekt bei dir."],
   tip: "In der FOS zählt selbständiges Arbeiten. KI als Sparringspartner nutzen, nicht als Ghostwriter."
 }, {
   id: "hbfs",
   name: "Höhere Berufsfachschule",
   emoji: "💼",
-  examples: ["Projektarbeiten: Brainstorming, Projektstrukturen, Präsentationen auf Fehler prüfen lassen.", "Fremdsprachen im Beruf: E-Mails, Bewerbungen und Geschäftskorrespondenz üben und korrigieren lassen.", "Praxisanforderungen: Checklisten und Ablaufpläne erstellen lassen, dann selbst prüfen und anpassen."],
+  examples: ["Projektarbeiten: Brainstorming, Projektstrukturen, Präsentationen auf Fehler prüfen lassen.", "Fremdsprachen im Beruf: E-Mails, Bewerbungen und Geschäftskorrespondenz üben und korrigieren lassen.", "Praxisanforderungen: Checklisten und Ablaufpläne erstellen lassen, dann selbst prüfen und anpassen.", "Wirtschaftskommunikation trainieren: Vibe simuliert Verhandlungen, Kundengespräche und Beschwerdemanagement ('Spiel einen verärgerten Kunden, der die Reklamation nicht annimmt') und wertet danach dein Verhalten aus."],
   tip: "Im kaufmännischen und sozialen Bereich ist KI bereits Alltag: Rechnungstexte, Pflege-Dokumentation, Kommunikation."
 }, {
   id: "gymnasium",
   name: "Berufliches Gymnasium",
   emoji: "🎓",
-  examples: ["Klausurvorbereitung: Vibe stellt dir Fragen zu Unterrichtsthemen, erklärt Lücken und prüft deine Antworten (Abi und Qualifikationsphase).", "Facharbeiten und Fachreferate: Gliederungsideen, Feedback auf deinen Text, Gegenargumente finden. KI-Nutzung kennzeichnen, Regeln der Schule gelten.", "Abiturthemen wie KI selbst: Wer Vibe versteht, hat in vielen Fächern (Informatik, PW, Deutsch, Ethik) einen echten Vorteil."],
+  examples: ["Klausurvorbereitung: Vibe stellt dir Fragen zu Unterrichtsthemen, erklärt Lücken und prüft deine Antworten (Abi und Qualifikationsphase).", "Facharbeiten und Fachreferate: Gliederungsideen, Feedback auf deinen Text, Gegenargumente finden. KI-Nutzung kennzeichnen, Regeln der Schule gelten.", "Abiturthemen wie KI selbst: Wer Vibe versteht, hat in vielen Fächern (Informatik, PW, Deutsch, Ethik) einen echten Vorteil.", "Mündliche Abiturvorbereitung: Vibe simuliert eine mündliche Prüfung zu deinem Schwerpunktthema, stellt Rückfragen wie ein Prüfer und gibt dir Feedback zu Fachsprache und Struktur."],
   tip: "Textaufgaben aus Abiturprüfungen: Erst selbst lösen, dann von Vibe prüfen und erklären lassen. So lernst du wirklich."
 }];
 
@@ -88,6 +83,10 @@ const MODULES = [{
     heading: "KI als Thema in der Schule",
     icon: "📚",
     body: ["KI ist längst Unterrichtsthema: Informatik (wie funktioniert ein neuronales Netz?), Politik/Wirtschaft (Regulierung, EU AI Act), Deutsch (Texte und Autorschaft), Ethik (Verantwortung), Naturwissenschaften (Medikamentenforschung).", "Wer hier mitreden kann, punktet in Klausuren, Referaten und Vorstellungsgesprächen."]
+  }, {
+    heading: "Vom Text zum Modell",
+    icon: "🏭",
+    body: ["Training: Das Modell bekommt riesige Textmengen (Bücher, Artikel, Webseiten) und lernt daraus Muster. Nicht Auswendiglernen, sondern Wahrscheinlichkeiten: Wie geht ein Satz typischerweise weiter?", "Das Training kostet viel Rechenleistung und Energie und dauert Monate. Danach ist das Modell 'fertig': Es lernt nicht mehr weiter, wenn du mit ihm chattest.", "Warum das für dich zählt: Weil das Modell Muster statt Fakten lernt, kann es brilliant formulieren und gleichzeitig falsch liegen. Genau deshalb ist Prüfen (nicht Vertrauen) die Kernkompetenz im Umgang mit KI."]
   }],
   fact: "Die EU hat mit dem AI Act das erste umfassende KI-Gesetz der Welt. Riskante Anwendungen (z. B. Social Scoring) sind verboten, Bildung gilt als sensibler Bereich.",
   quiz: [{
@@ -100,6 +99,11 @@ const MODULES = [{
     options: ["Alles Aktuelle aus diesem Monat", "Nur Inhalte seiner Trainingsdaten", "Deine Schulunterlagen"],
     correct: 1,
     explain: "Ohne Suche ist das Modell auf seinen Trainingsstand begrenzt. Aktuelles braucht Quellen."
+  }, {
+    q: "Was passiert beim Training eines Sprachmodells?",
+    options: ["Es speichert alle Texte wortwörtlich ab", "Es lernt Wahrscheinlichkeiten: welche Wörter in welchem Kontext typischerweise folgen", "Es chat live mit Menschen und lernt so"],
+    correct: 1,
+    explain: "Gelernt werden Muster und Wahrscheinlichkeiten, kein Auswendiglernen. Deshalb kann es Formulieren, muss aber bei Fakten danebenliegen."
   }]
 }, {
   id: "b2",
@@ -119,6 +123,10 @@ const MODULES = [{
     heading: "Was Vibe an der Schule kann",
     icon: "🎒",
     body: ["Lernen: 'Erklär mir [Thema] in 3 Stufen: kurz, ausführlich, mit Beispiel.' 'Stell mir 10 Prüfungsfragen zu meinen Notizen.'", "Struktur: Gliederungen, Mindmap-Ideen, Vortragsaufbau, Zeitpläne für Facharbeiten.", "Sprachen: Korrektur und Stil-Feedback für Englisch, Niederländisch, Spanisch, für Bewerbungen und E-Mails im Beruf."]
+  }, {
+    heading: "Drei Prompts im Vergleich",
+    icon: "📊",
+    body: ["Schwach: 'Schreib was über Bewerbungen.' Ergebnis: belangloser Durchschnittstext.", "Besser: 'Formuliere ein Anschreiben für eine Ausbildung als Kaufmann im Einzelhandel.' Ergebnis: passabel, aber generisch, ohne dich.", "Stark: 'Du bist Karriereberater. Ich bin 17, bewerbe mich bei [Branche] und habe diese Stärken: [Liste]. Schreibe ein Anschreiben in 3 Absätzen, ohne Floskeln, und erkläre mir hinterher, warum jeder Absatz so aufgebaut ist.' Ergebnis: brauchbar UND du lernst etwas dabei."]
   }],
   fact: "Prompt-Engineering ist eine gefragte Zusatzqualifikation. Manche Firmen schulen inzwischen alle Mitarbeitenden im KI-Prompting.",
   quiz: [{
@@ -131,6 +139,11 @@ const MODULES = [{
     options: ["Vibe einen komplett neuen Text schreiben lassen", "Deinen Text einreichen und konstruktives Feedback erbitten", "Nichts machen"],
     correct: 1,
     explain: "KI als Feedback-Geber: Du lernst, der Text bleibt deiner."
+  }, {
+    q: "Welcher Prompt liefert das beste Anschreiben?",
+    options: ["'Schreib was über Bewerbungen'", "'Schreib ein Anschreiben'", "'Du bist Karriereberater: Anschreiben für [Branche] mit meinen Stärken [Liste], 3 Absätze, danach Erklärung dazu'"],
+    correct: 2,
+    explain: "Rolle, Kontext, Format und Lern-Erklärung machen den Unterschied zwischen Durchschnitt und brauchbar."
   }]
 }, {
   id: "b3",
@@ -151,6 +164,10 @@ const MODULES = [{
     heading: "Vorbereitung auf den Berufsalltag",
     icon: "🚀",
     body: ["In fast jedem Beruf, ob Handwerk, Pflege, Büro, IT, Handel, kommt KI an. Wer heute übt, hat morgen einen Vorsprung bei Bewerbung und Einstellung.", "Arbeitgeber wollen Leute, die KI kritisch und sicher nutzen: Ergebnisse prüfen, Datenschutz beachten, Grenzen kennen."]
+  }, {
+    heading: "KI-Nutzung dokumentieren",
+    icon: "📝",
+    body: ["Wenn KI erlaubt war, zeig es: eine kurze Zeile reicht. Beispiel für eine Facharbeit: 'Gliederungsideen und Feedback mit Vibe (Mistral AI), alle Texte selbst verfasst.' Beispiel für ein Referat: 'Folienbilder mit KI erstellt, Inhalte eigenständig.'", "Wichtig ist Ehrlichkeit, keine Perfektion: Tool, wofür, wann. Damit schützt du dich vor Missverständnissen und zeigst Professionalität. Viele Arbeitgeber und Hochschulen sehen korrekt dokumentierte KI-Nutzung heute als Stärke, nicht als Schwäche.", "Für dich bedeutet das: Dokumentiere von Anfang an, am besten direkt im Chatverlauf oder einer kleinen Notizdatei. Hinterher rekonstruieren ist mühsam und oft unmöglich."]
   }],
   fact: "Viele Ausbildungsbetriebe freuen sich, wenn Azubis KI-Tools kennen und sie verantwortungsvoll vorschlagen.",
   quiz: [{
@@ -163,6 +180,11 @@ const MODULES = [{
     options: ["Einfach machen, wird schon gutgehen", "Vorher bei der Lehrkraft nachfragen und die Regeln des Bildungsgangs klären", "KI benutzen und es geheim halten"],
     correct: 1,
     explain: "Transparenz und Nachfrage schützen dich immer."
+  }, {
+    q: "Wie dokumentierst du KI-Nutzung in einer Facharbeit korrekt?",
+    options: ["Gar nicht erwähnen, wenn es niemand fragt", "Kurz und ehrlich: Tool, Verwendungszweck und Umfang angeben", "Behaupten, alles sei komplett ohne KI entstanden"],
+    correct: 1,
+    explain: "Eine ehrliche Zeile (Tool, wofür, wann) genügt und schützt dich. Heimliche Nutzung fliegt dagegen auf."
   }]
 }, {
   id: "b4",
@@ -182,6 +204,10 @@ const MODULES = [{
     heading: "Deepfakes und Fake News",
     icon: "🎭",
     body: ["KI kann Gesichter, Stimmen und Videos täuschend echt fälschen. Nicht alles, was echt aussieht, ist echt.", "Check: Originalquelle? Datum? Mehrere unabhängige Quellen? Wer profitiert von der Verbreitung? Im Zweifel: nicht teilen.", "Auch du kannst Ziel sein: Fake-Profile, gefälschte Bilder. Dokumentieren (Screenshots), blockieren, einer Vertrauensperson oder Lehrkraft melden."]
+  }, {
+    heading: "Schweigepflicht und Betriebsregeln",
+    icon: "🤐",
+    body: ["Berufliche Geheimnisträger (Pflege, Medizin, Rechtsanwalts- und Steuerkanzleien, Sozialarbeit) unterliegen der Schweigepflicht nach § 203 StGB. Wer Patientendaten oder Mandantendaten in einen öffentlichen KI-Chat kopiert, kann sich sogar strafbar machen. Das gilt auch für Auszubildende.", "Der sichere Weg: erst die Betriebsregeln klären. Viele Betriebe und Praxen haben eigene, datenschutzgeprüfte KI-Lösungen oder verbieten KI für personenbezogene Daten komplett. Ohne Freigabe: keine echten Daten.", "Praktischer Test, bevor du etwas eintippst: 'Würde ich diese Information an eine fremde Person per Postkarte schicken?' Wenn nein, gehört sie nicht in den Chat. Anonymisieren hilft: 'Eine Patientin, Alter 70, nach OP...' statt echten Namen und Daten."]
   }],
   fact: "Die DSGVO gilt europaweit, auch für KI-Anbieter. Deine Daten haben Rechte: Auskunft, Löschung, Widerspruch.",
   quiz: [{
@@ -194,6 +220,11 @@ const MODULES = [{
     options: ["Gar nicht, unmöglich", "Originalquelle und Datum prüfen, mehrere Quellen vergleichen, im Zweifel nicht teilen", "Video ist Video, immer echt"],
     correct: 1,
     explain: "Quellenprüfung ist die wichtigste Verteidigung gegen Deepfakes und Fake News."
+  }, {
+    q: "Du arbeitest im Pflegepraktikum und willst einen Dokumentationstext formulieren. Was ist richtig?",
+    options: ["Echte Patientendaten in den KI-Chat kopieren, es geht ja nur ums Formulieren", "Gar keine KI nutzen, Pflege ist von Technik ausgeschlossen", "Vorher Betriebsregeln klären; ohne Freigabe nur anonymisiert arbeiten (keine Namen, keine Daten)"],
+    correct: 2,
+    explain: "Schweigepflicht (§ 203 StGB) und DSGVO gehen vor. Ohne betriebliche Freigabe nur anonymisiert, am besten auf betrieblich geprüften Wegen."
   }]
 }, {
   id: "b5",
@@ -213,6 +244,10 @@ const MODULES = [{
     heading: "Deine Haltung zählt",
     icon: "🧭",
     body: ["Faustregel: KI für Entwurf, Übung und Verständnis. Mensch für Verantwortung, Entscheidung und Abgabe.", "Prüfen, kennzeichnen, nachfragen: Diese drei Wörter machen dich zum sichersten KI-Nutzer im Raum."]
+  }, {
+    heading: "Dein KI-Kompass",
+    icon: "🧭",
+    body: ["Fünf Fragen, die du dir vor jedem KI-Einsatz stellst: 1. Ist das hier erlaubt (Schule, Betrieb, Prüfung)? 2. Enthält meine Eingabe private oder vertrauliche Daten? 3. Kann ich das Ergebnis prüfen, oder muss ich der KI blind vertrauen? 4. Bleibt die Leistung am Ende meine eigene? 5. Würde ich offen dazu stehen, wenn jemand fragt?", "Bei viermal Ja und einem Nein: genau an diesem Punkt genauer hinschauen. Meist verrät dir das eine Nein, wo das Risiko liegt.", "Diese fünf Fragen funktionieren in der Schule genauso wie später im Beruf. Wer sie zur Gewohnheit macht, nutzt KI sicherer als die meisten Erwachsenen."]
   }],
   fact: "Fachleute sagen: Nicht 'KI ersetzt Menschen', sondern 'Menschen mit KI-Kompetenz ersetzen Menschen ohne'.",
   quiz: [{
@@ -225,6 +260,11 @@ const MODULES = [{
     options: ["Der KI-Anbieter", "Der Algorithmus", "Du als Mensch, der das Ergebnis verwendet"],
     correct: 2,
     explain: "Verantwortung bleibt immer beim Menschen. Das ist der Kern der KI-Kompetenz."
+  }, {
+    q: "Bevor du eine KI-Aufgabe startest, fragst du dich...?",
+    options: ["Nichts, Hauptsache schnell", "Erlaubt? Private Daten drin? Prüfbar? Meine eigene Leistung? Würde ich dazu stehen?", "Ob die KI auch ohne mich klarkommt"],
+    correct: 1,
+    explain: "Diese fünf Fragen sind dein KI-Kompass: Sie zeigen dir Risiken, bevor sie entstehen."
   }]
 }];
 
@@ -865,8 +905,6 @@ function ModuleView({
     }
   }, index + 1 === total ? "Kurs abschließen 🏁" : "Nächstes Modul →")));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
-
 </script>
 </body>
 </html>
