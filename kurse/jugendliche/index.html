@@ -260,7 +260,7 @@ function App() {
   }, "Jugendkurs")), /*#__PURE__*/React.createElement("p", {
     style: {
       margin: "5px 0 0",
-      opacity: 0.65,
+      opacity: 0.85,
       fontSize: 13.5
     }
   }, "Für alle zwischen 10 und 16, die KI wirklich verstehen wollen")), /*#__PURE__*/React.createElement("div", {
@@ -295,7 +295,7 @@ function App() {
   }, "Werde KI-Profi."), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 15.5,
-      opacity: 0.7,
+      opacity: 0.9,
       maxWidth: 520,
       margin: "0 auto 30px",
       lineHeight: 1.7
@@ -316,7 +316,7 @@ function App() {
     style: {
       marginTop: 20,
       fontSize: 14.5,
-      opacity: 0.8
+      opacity: 1
     }
   }, "Du hast schon ", /*#__PURE__*/React.createElement("b", {
     style: {
@@ -326,7 +326,7 @@ function App() {
     style: {
       textAlign: "center",
       fontSize: 14.5,
-      opacity: 0.65,
+      opacity: 0.85,
       marginBottom: 24
     }
   }, "Wähle ein Level und sammle alle ", MODULES.length, " Badges 🏅"), /*#__PURE__*/React.createElement("div", {
@@ -384,7 +384,7 @@ function App() {
       style: {
         margin: 0,
         fontSize: 13.5,
-        opacity: 0.65,
+        opacity: 0.85,
         lineHeight: 1.5
       }
     }, m.intro));
@@ -410,7 +410,7 @@ function App() {
     style: {
       margin: 0,
       fontSize: 14.5,
-      opacity: 0.75
+      opacity: 0.95
     }
   }, "Du weißt jetzt, wie KI funktioniert, wo ihre Grenzen liegen und wie du sicher damit umgehst. Respekt."))) : /*#__PURE__*/React.createElement(ModuleView, {
     mod: mod,
@@ -442,7 +442,7 @@ function App() {
       textAlign: "center",
       padding: 18,
       fontSize: 12.5,
-      opacity: 0.45
+      opacity: 0.7
     }
   }, "Für Jugendliche von 10 bis 16 · Bei Problemen im Netz: rede mit einer Vertrauensperson"));
 }
@@ -508,7 +508,7 @@ function ModuleView({
   }, mod.emoji, " ", mod.title), /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 12.5,
-      opacity: 0.55
+      opacity: 0.8
     }
   }, "Level ", index + 1, " von ", total), hasBadge && /*#__PURE__*/React.createElement("span", {
     style: {
@@ -535,7 +535,7 @@ function ModuleView({
       fontWeight: 700,
       cursor: "pointer",
       background: i === step ? mod.color : "rgba(255,255,255,0.05)",
-      color: i === step ? "#141019" : "rgba(245,242,240,0.6)",
+      color: i === step ? "#141019" : "rgba(245,242,240,0.85)",
       border: i === step ? "none" : "1px solid #3A2C44"
     }
   }, i === steps.length - 1 ? "🎯 Quiz" : `${i + 1}`))), isQuiz ? /*#__PURE__*/React.createElement("div", {
@@ -623,7 +623,7 @@ function ModuleView({
       fontSize: 14,
       cursor: allAnswered ? "pointer" : "not-allowed",
       background: allAnswered ? mod.color : "rgba(255,255,255,0.08)",
-      color: allAnswered ? "#141019" : "rgba(245,242,240,0.4)",
+      color: allAnswered ? "#141019" : "rgba(245,242,240,0.75)",
       border: "none"
     }
   }, "Antworten prüfen") : /*#__PURE__*/React.createElement("div", {
@@ -665,7 +665,7 @@ function ModuleView({
     style: {
       fontSize: 14.5,
       lineHeight: 1.75,
-      opacity: 0.88
+      opacity: 1
     }
   }, p)), step === mod.lessons.length - 1 && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -714,7 +714,7 @@ function ModuleView({
       fontSize: 13.5,
       fontWeight: 800,
       background: step === steps.length - 1 ? "rgba(255,255,255,0.08)" : mod.color,
-      color: step === steps.length - 1 ? "rgba(245,242,240,0.4)" : "#141019",
+      color: step === steps.length - 1 ? "rgba(245,242,240,0.75)" : "#141019",
       border: "none",
       cursor: step === steps.length - 1 ? "default" : "pointer"
     }
@@ -737,7 +737,6 @@ function ModuleView({
     }
   }, index + 1 === total ? "Zur Übersicht 🗺️" : "Nächstes Level 🚀")));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
 
 </script>
