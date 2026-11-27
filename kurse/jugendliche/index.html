@@ -12,9 +12,6 @@
 <div id="root"></div>
 <noscript>Dieser Kurs benötigt JavaScript.</noscript>
 <script>
-window.addEventListener('error', function(e){ var r=document.getElementById('root'); if(r&&!r.hasChildNodes()){r.innerHTML='<div style="color:#F5F2F0;padding:2rem;font-family:sans-serif">Der Kurs konnte nicht geladen werden. Bitte Seite neu laden (Strg+F5).</div>';} });
-</script>
-<script>
 const {
   useState,
   useEffect
@@ -165,7 +162,7 @@ const MODULES = [{
     icon: "🔬",
     body: ["Ein Trick von Profis (Feynman-Methode): Lass dir das Thema erklären, dann erklärst DU es der KI in eigenen Worten zurück. Die KI stellt Rückfragen und zeigt dir, wo du noch Lücken hast.", "Fürs Auswendiglernen: Lass dir aus deinen Notizen Karteikarten machen ('Vorderseite Begriff, Rückseite Definition, 20 Stück'). Dann abdecken, selbst testen, und die Fehler nochmal durchgehen.", "Kurz vor der Prüfung: 'Simulier eine mündliche Prüfung zu Thema X und stell mir 10 Fragen, eine nach der anderen.' Du antwortest, die KI bewertet. Das fühlt sich fast wie echt an und nimmt die Angst."]
   }],
-  funfact: "Studien zeigen: Wer KI zum Üben und Verstehen nutzt, lernt oft schneller. Wer nur abschreibt, sitzt bei der Prüfung trotzdem vor leeren Blättern.",
+  funfact: "Wichtig zu wissen: KI kann beim Verstehen und Üben helfen, aber lernen musst du selbst. Wer nur abschreibt, sitzt bei der Prüfung trotzdem vor leeren Blättern.",
   quiz: [{
     q: "Welche Nutzung ist okay?",
     options: ["Referat von KI schreiben lassen und als eigenes ausgeben", "KI erklären lassen, Feedback auf den eigenen Text holen und eigene Abgabe erstellen", "In der Klausur heimlich KI nutzen"],
