@@ -37,6 +37,18 @@ const GAENGE = [{
   examples: ["Berichtsheft: Vibe hilft, deine Ausbildungsnachweise verständlich zu formulieren. Dein Inhalt, deine Erfahrungen, nur der Feinschliff kommt von KI.", "Im Betrieb: Arbeitsanweisungen zusammenfassen, technische Handbücher erklären lassen, E-Mails an Kundinnen und Kunden professionell formulieren.", "Prüfungsvorbereitung (Teil 1 und Teil 2): Vibe erstellt aus deinen Notizen Übungsaufgaben und prüft deine Antworten."],
   tip: "Viele Betriebe nutzen bereits KI-Tools. Wer im Ausbildungsbetrieb souverän damit umgeht, macht sich einen Namen."
 }, {
+  id: "bfs1",
+  name: "Berufsfachschule BFS1 (1-jährig)",
+  emoji: "🔍",
+  examples: ["Berufsorientierung: Vibe erklärt dir Berufe verständlich ('Was macht eine Pflegefachkraft täglich?') und hilft, Berufe zu vergleichen, die zu deinen Stärken passen.", "Abschluss stärken: Grundlagen in Deutsch und Mathe auffrischen ('Erklär mir Textaufgaben Schritt für Schritt'), Vorbereitung auf die Abschlussprüfungen zum Hauptschulabschluss.", "Praktikum und Bewerbung: Praktikumsberichte gliedern und formulieren, Bewerbungsschreiben für deinen Wunschberuf Schritt für Schritt aufbauen und üben."],
+  tip: "BFS1 ist dein Sprungbrett: Nutze Vibe, um Berufe zu erkunden und die Grundlagen sicher zu machen. Wer hier durchstartet, hat später die besten Karten."
+}, {
+  id: "bfs2",
+  name: "Berufsfachschule BFS2 (2-jährig)",
+  emoji: "🧰",
+  examples: ["Fachliches Vertiefen: Vibe erklärt dir den Wortschatz und die Zusammenhänge deines Berufsfelds (z. B. Technik, Wirtschaft, Gesundheit) mit klaren Beispielen und Übungsaufgaben.", "Prüfungen und Anschluss: Vorbereitung auf Prüfungen und den möglichen FOR-Abschluss ('Stell mir Prüfungsfragen zu diesem Thema') sowie Planung des nächsten Schritts: Ausbildung oder weiterführende Schule.", "Projekte und Präsentationen: Gliederungen entwickeln, Referate strukturieren und deine Folien vorab prüfen lassen, bevor du vor der Klasse stehst."],
+  tip: "Nutze den Vorbereitungskopf von Vibe: Was du in BFS2 an Grundlagen und Präsentationsstärke aufbaust, zahlt sich in Ausbildung und Bewerbung doppelt aus."
+}, {
   id: "fos",
   name: "Fachoberschule (FOS)",
   emoji: "📐",
@@ -852,7 +864,6 @@ function ModuleView({
     }
   }, index + 1 === total ? "Kurs abschließen 🏁" : "Nächstes Modul →")));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
 
 </script>
