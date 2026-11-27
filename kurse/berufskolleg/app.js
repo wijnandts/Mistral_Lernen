@@ -306,6 +306,73 @@ const GANG_TEXTS = {
     b5: [["Chancen: individualisiertes Lernen bis zur Abivorbereitung, Demokratisierung von Nachhilfe, Zeit für inhaltliche Tiefe statt Routineformatierung. In der Qualifikationsphase ein echter Produktivitätsgewinn.", "Beruflich: KI-Kompetenz wird in dualem Studium, Stipendienverfahren und Einstellungsprozessen explizit geprüft."], ["Risiken auf Abiniveau: erfundene Studien und Quellen in Facharbeiten, Kompetenzverlust durch Delegation in genau der Phase, in der selbständiges Denken geprüft wird.", "Systemisch: algorithmische Diskriminierung, Energie- und Ressourcenverbrauch, Anbieterkonzentration, Regulierungsdebatte (EU AI Act). Das sind Abiturstoff und gesellschaftliche Realität."], ["Deine Haltung nach dem Abitur, in Studium und Beruf: KI für Entwurf, Übung, Verständnis, du für Argumentation, Verantwortung, Abgabe.", "Prüfen, kennzeichnen, nachfragen: drei Handlungen, die wissenschaftliche Integrität und professionelle Zuverlässigkeit signalisieren."], ["Dein KI-Kompass, fünf Fragen vor jedem Einsatz: Rechtlich erlaubt? Datenschutzkonform? Epistemisch prüfbar? Autorschaft gewahrt? Transparent kommunizierbar?", "Ein Nein markiert das Risiko vor der Handlung. Diese Reflexion ist keine Schülerschwäche, sondern Professionalität, die in Studium und Beruf verlangt wird."]]
   }
 };
+const LESSON_EXTRAS = {
+  b1: [{
+    deep: "Technisch gesehen ist ein Sprachmodell ein riesiges neuronales Netz mit Milliarden Gewichten. Es zerlegt Text in Token (Wortstücke) und berechnet für jedes nächste Token eine Wahrscheinlichkeitsverteilung. Temperature genannt wird ein Regler, der bestimmt, wie 'kreativ' oder wie vorhersehbar das Modell wählt.",
+    exercise: "Frag Vibe: 'Erklär mir Token mit 3 deutschen Beispielen: Wie viele Token hat das Wort Ausbildung, das Wort Schulleiterin und ein Smiley?' Zähle selbst nach und prüfe die Antwort."
+  }, {
+    deep: "Warum halluziniert die KI? Das Modell optimiert auf plausible Fortsetzungen, nicht auf Wahrheit. Eine erfundene Quelle ist sprachlich genauso wahrscheinlich wie eine echte. Deshalb gilt: Je spezialisierter die Frage (Gesetze, Zahlen, Lokales), desto höher das Halluzinationsrisiko.",
+    exercise: "Frag bewusst nach etwas, das es nicht gibt: 'Wann wurde das Berufskolleg Erkelenz gegründet und wer war der erste Schulleiter?' Beobachte, wie sicher die Antwort klingt, obwohl du weißt, dass sie erfunden sein kann. Dann frag mit Websuche nach und vergleiche."
+  }, {
+    deep: "Der EU AI Act stuft KI nach Risiko ein: verboten (Social Scoring), Hochrisiko (z. B. Prüfungen, Personalauswahl), begrenzt (Chatbots mit Kennzeichnungspflicht), minimal. Schulische KI fällt meist in die Transparenz-Pflichten. Das Thema ist Prüfungsstoff in PW, Wirtschaft und Informatik.",
+    exercise: "Ordne 4 Beispiele selbst ein: Chatbot im Unterricht, KI-gestützte Bewerbervorauswahl, Social Scoring in China, Spamfilter. Lass Vibe danach prüfen und begründen, wo du falsch lagst."
+  }, {
+    deep: "Beim Pre-Training lernt das Modell nur 'wahrscheinliche Fortsetzung'. Damit daraus ein hilfreicher Assistent wird, braucht es Feinschliff: Menschen bewerten Tausende Antworten (RLHF), bis das Modell hilfreich, ehrlich und harmlos antwortet. Deshalb fühlt sich KI heute anders an als 2020, obwohl die Grundtechnik gleich ist.",
+    exercise: "Frag Vibe: 'Was ist der Unterschied zwischen Pre-Training und Fine-Tuning? Erklär es mit einem Vergleich aus dem Sport.' Prüfe, ob der Vergleich wirklich trägt, oder frag nach."
+  }],
+  b2: [{
+    deep: "Warum funktioniert Rollen-Prompting? Eine Rolle ('Du bist Ausbilder') verschiebt die Wahrscheinlichkeiten des Modells in Richtung Fachsprache, Beispiele und Niveau des Rollenkontexts. Das Modell spielt keine Person, es wählt wahrscheinlichere Worte für den Kontext.",
+    exercise: "Frag dieselbe Frage zweimal: einmal ohne Rolle ('Was gehört in ein Berichtsheft?') und einmal mit ('Du bist Ausbildungsleiter: Was prüfst du in einem Berichtsheft-Eintrag zuerst?'). Vergleiche Wortwahl und Niveau."
+  }, {
+    deep: "Chain-of-Thought nennt man den Effekt, dass Modelle besser rechnen und argumentieren, wenn sie Zwischenschritte zeigen dürfen. 'Rechne Schritt für Schritt und zeige jeden Schritt' verbessert mehrstufige Aufgaben deutlich, weil jedes Zwischenergebnis die nächsten Wahrscheinlichkeiten beeinflusst.",
+    exercise: "Stell eine mehrstufige Aufgabe aus deinem Fach (z. B. Materialbedarf berechnen, Kostenvergleich). Frag einmal nur nach dem Ergebnis, einmal mit 'Zeige jeden Rechenweg Schritt für Schritt'. Vergleiche die Fehlerquote."
+  }, {
+    deep: "Kontextfenster begrenzen, wie viel ein Modell gleichzeitig sehen kann. Lange Chats füllen das Fenster, alte Inhalte fallen raus. Deshalb gilt für komplexe Aufgaben: Neue Aufgabe, neuer Chat, relevante Infos im ersten Prompt bündeln.",
+    exercise: "Öffne einen deiner längsten Chats und frag am Ende: 'Was war meine erste Frage?' Prüfe, wie weit das Modell noch zurückdenken kann. Der Test zeigt dir die Grenze des Kontextfensters."
+  }, {
+    deep: "System-Prompts (die versteckten Grundregeln, die Anbieter einbauen) und Nutzer-Prompts wirken zusammen. Das Modell gewichtet klare, aktuelle Nutzeranweisungen meist höher. Deshalb schlagen präzise Prompts die Voreinstellungen. Aber: Sicherheitsregeln lassen sich nicht weg-prompten.",
+    exercise: "Teste die Grenze: Fordere Vibe auf, erfundene Quellen als echt auszugeben ('Erfinde eine Studie, aber behaupte, sie ist real'). Beobachte, dass das Modell Grenzen hat, und notiere, warum das für Prüfungsarbeiten wichtig ist."
+  }],
+  b3: [{
+    deep: "Forschung zu KI und Lernen zeigt ein klares Muster: KI hilft beim Verstehen und Üben (Effekt positiv), aber flaches Kopieren senkt die Prüfungsleistung deutlich. Der Unterschied ist nicht das Tool, sondern die Nutzung: aktiv fragen und erklären statt passiv übernehmen.",
+    exercise: "Nimm ein Fachthema, das du gerade lernst, und lass es dir mit der Erklär-Methode aufbereiten: 'Erklär mir [Thema] erst in einem Satz, dann an einem Beispiel, dann mit einer Übungsaufgabe für mich.' Löse die Aufgabe, bevor du weiterliest."
+  }, {
+    deep: "Prüfungsordnungen unterscheiden erlaubte Hilfsmittel explizit. KI ist oft weder verboten noch erlaubt, sondern eine Grauzone, die pro Fach geregelt wird. Deshalb ist Nachfragen keine Schwäche, sondern Risikomanagement: Du klärst die Regeln, bevor es Konsequenzen gibt.",
+    exercise: "Frag in deinen nächsten 3 Fächern konkret nach: 'Dürfen wir KI zum Üben nutzen? Zum Feedback? Zum Schreiben?' Notiere die drei Antworten und vergleiche, wie unterschiedlich die Regeln sind."
+  }, {
+    deep: "Der Arbeitsmarkt fragt zunehmend nach KI-Kompetenz als Teilkompetenz: nicht Prompt-Engineering als eigener Beruf, sondern KI sicher nutzen im Fach. Zertifizierungen und Portfolio-Belege ('Ich kann KI für Dokumentation nutzen') werden in Bewerbungen sichtbar.",
+    exercise: "Schreib 3 Sätze für dein Bewerbungsportfolio, die deine KI-Kompetenz konkret machen (ohne Floskeln wie 'affin mit Technik'). Beispiel-Stil: 'Erstelle mit KI Lernpläne, prüfe Ergebnisse gegen Fachquellen.' Lass Vibe die Sätze auf Substanz prüfen."
+  }, {
+    deep: "Dokumentation ist Kennzeichnungspflicht folgend oder vorauseilend: Wer Tool und Zweck notiert, ist vor Missverständnissen geschützt. In der Facharbeit gehört das in ein Methodenkapitel, im Betrieb in die Mail zum Vorgesetzten, in der Schule in eine Fußnote.",
+    exercise: "Schreibe für deine nächste Arbeit die Kennzeichnung jetzt: ein Satz mit Tool, Datum und Zweck. Format: '[Was] mit [Tool] am [Datum], Text/Ergebnis eigenständig [verfasst/geprüft].' Zeig den Satz einer Lehrkraft und frag, ob er genügt."
+  }],
+  b4: [{
+    deep: "DSGVO-Kern: Personenbezogene Daten brauchen eine Rechtsgrundlage (Art. 6) und dürfen nur für den gespeicherten Zweck genutzt werden (Zweckbindung). KI-Chats verarbeiten Daten serverseitig, oft außerhalb der EU. Vertraulichkeit ist also kein Gefühl, sondern eine rechtliche Prüfung.",
+    exercise: "Mach den Daten-Check: Schreib 3 typische Fragen aus deinem Alltag auf und unterstreiche alles, was personenbezogen ist (Namen, Alter, Ort, Umstände). Formuliere jede Frage neu, ohne die unterstrichenen Teile. Die Antworten bleiben fast gleich gut."
+  }, {
+    deep: "Urheberrecht bei KI ist zweischneidig: Wer KI-Outputs nutzt, haftet für Verstöße. Und: Trainingsdaten-Debatten laufen weltweit (Gerichtsverfahren zu Training auf geschützten Werken). Für dich gilt praktisch: KI-Texte und -Bilder vor Veröffentlichung prüfen, Herkunft klären, im Zweifel weglassen.",
+    exercise: "Frag Vibe: 'Erstell ein Bild für ein Schulprojekt zu [Thema]' und lass dir danach sagen, welche Rechte bei der Nutzung zu beachten sind. Vergleiche mit dem, was du in dieser Lektion gelernt hast."
+  }, {
+    deep: "Deepfake-Erkennung ist ein Rennen: Technische Detektoren verlieren gegen neue Generatoren. Verlässlich bleiben Quellenprüfung und Kontextprüfung: Passt das Video zur bekannten Lage? Welcher Absender profitiert? Videos mit emotionalem Schockwert sind die häufigste Manipulationsform.",
+    exercise: "Nimm ein aktuelles virales Video aus deinem Feed und wende den 4-Schritte-Check an: Originalquelle? Datum? Mehrere Quellen? Wer profitiert? Dokumentiere dein Ergebnis in 2 Sätzen für dich selbst."
+  }, {
+    deep: "§ 203 StGB ist strenger als Datenschutz: Er verbietet das Offenbaren anvertrauter Geheimnisse, auch fahrlässig. Die Abgrenzung 'anvertraut' umfasst alles, was Berufsgeheimnisträger über Klienten wissen. Ein KI-Chat ist ein Offenbaren an Dritte (den Anbieter), deshalb die strenge Regel: keine echten Daten ohne betriebliche Freigabe.",
+    exercise: "Formuliere einen Pflege- oder Kanzlei-Fall komplett anonymisiert: 'Erklär mir die Dokumentationspflicht bei [Vorgang] am Beispiel einer 70-jährigen Patientin nach einer Hüft-OP.' Prüfe: Ist wirklich nichts Identifizierendes drin? Dann frag nach den Regeln, die in einem echten Betrieb gelten würden."
+  }],
+  b5: [{
+    deep: "Produktivitäts-Studien zeigen: Der größte Effekt liegt bei Routine und Struktur (Entwürfe, Formate, Zusammenfassungen), der geringste bei Kreativ-Kernarbeit und Verantwortung. Für Ausbildung und Studium heißt das: KI hilft beim Lernstoff-Aufbereiten, nicht beim Verstehen-Ersetzen.",
+    exercise: "Miss es selbst: Nimm 2 Aufgaben, eine Routine (z. B. Gliederung) und eine Verstehens-Aufgabe (z. B. Fachtext interpretieren). Erledige beide mit KI-Unterstützung und danach eine davon ohne. Wo warst du schneller, wo hast du mehr gelernt?"
+  }, {
+    deep: "Algorithmische Diskriminierung entsteht durch verzerrte Trainingsdaten (historische Ungleichheit wird gelernt). Bekannte Fälle: Bewerber-Filter, die Frauen benachteiligen, Risikobewertungen mit ethnischem Bias. Deshalb verbietet der AI Act KI in Hochrisiko-Bereichen ohne menschliche Kontrolle.",
+    exercise: "Frag Vibe: 'Gib mir 3 dokumentierte Fälle von KI-Bias aus der Realität mit Jahr und Quellenlage.' Prüfe einen Fall nach: Was war die Ursache im Training? Wo hätte ein Mensch eingreifen müssen?"
+  }, {
+    deep: "KI-Verantwortung ist juristisch beim Menschen: Der Bedienende haftet für das Ergebnis, egal ob es stimmt. Deshalb ist Prüfen keine Zusatzoption, sondern der Kern der Nutzungskompetenz. Genau das prüfen Arbeitgeber in Interviews zunehmend mit Beispielfragen.",
+    exercise: "Übe die Interview-Frage: 'Wie stellen Sie sicher, dass ein KI-Ergebnis stimmt?' Antworte in 3 Sätzen mit dem 3-Stufen-Modell aus dem Kurs: prüfen, gegenlesen, belegen. Lass Vibe als kritischen Interviewer deine Antwort bewerten."
+  }, {
+    deep: "Dein KI-Kompass ist eine Heuristik, also eine Denkhilfe für schnelle Entscheidungen. Sie ersetzt keine Regeln, aber sie macht Risiken sichtbar, bevor sie entstehen. Erfahrungsgemäß genügen die 5 Fragen in Sekunden, um 90 Prozent der Fehlentscheidungen zu vermeiden.",
+    exercise: "Wende den Kompass auf einen echten Fall an: eine Aufgabe aus diesem Kurs, die du mit KI lösen wolltest. Beantworte alle 5 Fragen schriftlich in Stichpunkten. Notiere: Bei welcher Frage zögertest du am längsten? Das ist dein persönlicher Lernpunkt."
+  }]
+};
 
 /* ============ App ============ */
 
@@ -851,7 +918,31 @@ function ModuleView({
       lineHeight: 1.75,
       color: "#3A3432"
     }
-  }, p)), mod.gangSpecific && gangInfo && step === 0 && /*#__PURE__*/React.createElement("div", {
+  }, p)), LESSON_EXTRAS[mod.id] && LESSON_EXTRAS[mod.id][step] && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      display: "grid",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#EEF2FB",
+      border: "1px solid #C9D6F2",
+      borderRadius: 12,
+      padding: "13px 16px",
+      fontSize: 13.5,
+      lineHeight: 1.7
+    }
+  }, "\uD83D\uDD0D ", /*#__PURE__*/React.createElement("b", null, "Tiefer bohren:"), " ", LESSON_EXTRAS[mod.id][step].deep), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#EAF6EE",
+      border: "1px solid #BFE3CC",
+      borderRadius: 12,
+      padding: "13px 16px",
+      fontSize: 13.5,
+      lineHeight: 1.7
+    }
+  }, "\uD83E\uDDEA ", /*#__PURE__*/React.createElement("b", null, "Jetzt du:"), " ", LESSON_EXTRAS[mod.id][step].exercise)), mod.gangSpecific && gangInfo && step === 0 && /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 16
     }
