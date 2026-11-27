@@ -16,7 +16,7 @@ Interaktive Lernkurse zu Mistral Vibe (KI) – erstellt mit Vibe, direkt im Brow
 
 **Jugendkurs (6 Level):** Wie funktioniert KI · Profi-Prompts · Kreativ werden · Schule & Lernen · Gefahren & Sicherheits-Check (Deepfakes, Datenschutz) · Chancen & Zukunft
 
-**Berufskolleg-Kurs (5 Module + Bildungsgang-Auswahl):** Wie funktioniert KI · Prompting für Schule und Beruf · KI in deinem Bildungsgang (AVA/BVJ, Berufsschule, FOS, HBFS, Berufliches Gymnasium) · Daten, Recht und Verantwortung · Chancen & Risiken
+**Berufskolleg-Kurs (5 Module + Bildungsgang-Auswahl):** Wie funktioniert KI · Prompting für Schule und Beruf · KI in deinem Bildungsgang (AVB/BVB, BFS1, BFS2, Berufsschule, FOS, HBFS, Berufliches Gymnasium) · Daten, Recht und Verantwortung · Chancen & Risiken
 
 Jeder Kurs enthält Lektionen, Praxis-Tipps, Quiz mit Auswertung und einen gespeicherten Fortschritt (localStorage im Browser).
 
