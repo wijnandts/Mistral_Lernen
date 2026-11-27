@@ -251,6 +251,99 @@ const MODULES = [{
     explain: "Verantwortung lässt sich nicht an ein Werkzeug delegieren. Prüfen und Abgeben bleibt menschlich."
   }]
 }];
+const LESSON_EXTRAS = {
+  m1: [{
+    deep: "Vibe basiert auf einem Large Language Model der Mistral-Familie. Solche Modelle bestehen aus Milliarden parametrisierter Gewichte, die beim Training aus Textmuster-Wahrscheinlichkeiten entstanden sind. Fachleute nennen die Arbeitsweise 'nächstes Token vorhersagen': Das Modell berechnet für jedes kommende Wortstück eine Wahrscheinlichkeitsverteilung und wählt daraus aus.",
+    exercise: "Frag Vibe: 'Erklär mir in 3 Stufen, wie du eine Antwort erzeugst: erst für Kindergarten, dann für die 8. Klasse, dann für Informatiker.' Vergleiche die drei Antworten: Was bleibt gleich, was ändert sich?"
+  }, {
+    deep: "Work, Code und Chat sind keine getrennten KI-Modelle, sondern dieselbe Basis mit unterschiedlichem Kontext-Management: Andere Oberflächen, andere Werkzeuge, anderes Speicherverhalten. Das erklärt, warum dieselbe Frage in verschiedenen Modi unterschiedlich gute Antworten liefert.",
+    exercise: "Stelle dieselbe Aufgabe ('Strukturiere meine Woche mit 2 Stunden Lernzeit') einmal im Chat und einmal im Work-Modus. Notiere zwei Unterschiede in den Ergebnissen."
+  }, {
+    deep: "Warum verschwinden alte Chats scheinbar? Konversationen werden als Kontextfenster verwaltet: Das Modell sieht bei jeder Anfrage nur einen begrenzten Ausschnitt. Sehr lange Chats führen dazu, dass frühe Inhalte faktisch 'aus dem Fenster' fallen, ohne dass die Oberfläche das sichtbar macht.",
+    exercise: "Starte einen langen Chat und frag nach 15 Nachrichten: 'Was war das allererste Thema unseres Gesprächs?' Prüfe, wie viel Kontext das Modell noch hat. Danach: Fang das Thema in einem neuen Chat kürzer an und vergleiche die Qualität."
+  }, {
+    deep: "Canvas, Suche und Datei-Upload sind Werkzeug-Aufrufe: Das Modell entscheidet pro Anfrage, ob es ein Tool braucht, formuliert strukturierte Aufrufe (z. B. eine Suchanfrage) und verarbeitet die Rückgabe im Kontext. Deshalb sind tool-gestützte Antworten oft besser belegbar, aber langsamer.",
+    exercise: "Lass Vibe zu einem aktuellen Thema recherchieren und verlange: 'Nenne deine Quellen mit Datum.' Prüfe eine der Quellen selbst im Browser: Stimmt die Zusammenfassung?"
+  }],
+  m2: [{
+    deep: "Prompts wirken über drei Hebel: Instruktion (was soll passieren), Kontext (was weiß das Modell schon) und Format (wie soll das Ergebnis aussehen). Forschung zu Prompting zeigt: Struktur schlägt Länge. Ein 3-Zeilen-Prompt mit klarer Rolle schlägt oft einen Absatz Prosa.",
+    exercise: "Nimm eine echte E-Mail-Aufgabe. Schreibe erst deinen Spontan-Prompt, dann eine Version mit Rolle+Ziel+Format. Vergleiche beide Ergebnisse Punkt für Punkt: Ton, Länge, Brauchbarkeit."
+  }, {
+    deep: "Beim Datei-lesen wird der Dokumentinhalt in den Kontext gestellt und in 'Chunks' (Abschnitte) durchsucht bzw. zusammengefasst. Das Modell liest nicht wie ein Mensch linear, sondern gewichtet Abschnitte nach Relevanz für die Frage. Sehr große Dokumente werden gekürzt, Details können verloren gehen.",
+    exercise: "Lade ein längeres Dokument hoch (Bericht, Vertrag, Artikel) und frag: 'Liste die 5 wichtigsten Aussagen mit Abschnittsangabe.' Prüfe: Hat das Modell etwas Wichtiges übersehen? Frage danach gezielt nach."
+  }, {
+    deep: "Websuche bedeutet: Das Modell formuliert Suchanfragen, ruft Ergebnisse ab und verdichtet sie. Die Qualität hängt an der Suchtiefe und daran, ob das Modell Quellen wirklich zitiert oder nur paraphrasiert. Fakten ohne Quellenangabe in suchgestützten Antworten sind ein Warnsignal.",
+    exercise: "Frag Vibe nach einer aktuellen Statistik deines Fachgebiets mit Quellenpflicht. Öffne die Quelle: Stimmt die Zahl im Originalkontext, oder wurde sie aus dem Zusammenhang gerissen?"
+  }, {
+    deep: "Warum verschwinden Arbeitsergebnisse? Chats sind Verläufe, keine Ablage. Export-Funktionen und Canvas-Dateien lösen das: Sie frieren das Ergebnis in einem Format ein, das unabhängig vom Chat weiterlebt. Profis trennen deshalb Prozess (Chat) und Artefakt (Datei).",
+    exercise: "Nimm dein bestes Ergebnis aus diesem Modul und lass es als strukturierte Datei ausgeben (Tabelle, Gliederung oder Dokument). Prüfe: Enthält die Datei alles, was der Chat wusste?"
+  }],
+  m3: [{
+    deep: "Skills sind im Kern Prompt-Bibliotheken mit Metadaten: Anweisungen plus Trigger-Beschreibung, die das Modell nutzt, um zu entscheiden wann der Skill greift. Sie funktionieren wie gelernte Routinen, sparen Wiederhol-Prompts und machen Verhalten konsistent über das Team.",
+    exercise: "Öffne einen vorhandenen Skill (z. B. aus dem Kurs) und führe dieselbe Aufgabe einmal mit und einmal ohne Skill aus. Notiere: Was macht die Skill-Version konsistenter?"
+  }, {
+    deep: "Gute Skills folgen dem Prinzip 'Instruktion, Beispiel, Grenze': Sie sagen nicht nur was zu tun ist, sondern liefern ein Referenzbeispiel und definieren, wann der Skill NICHT greift. Schlechte Skills sind vage (mach gutes Marketing) oder zu starr (kollidieren mit Alltagsfragen).",
+    exercise: "Schreibe einen Mini-Skill für eine wiederkehrende Aufgabe von dir: 'Erstelle eine Wochenplanung im Format X, berücksichtige Y, frag nach, wenn Z unklar ist.' Teste ihn mit 3 verschiedenen Wochen."
+  }, {
+    deep: "Skill-Qualität ist empirisch: Die entscheidende Metrik ist Trefferquote und Konsistenz über viele Ausführungen. Deshalb schreiben Profis Skills iterativ: Entwurf, 5 Testfälle, Schwächen notieren, Anweisung schärfen. Ein Skill ist nie 'fertig', sondern gepflegt.",
+    exercise: "Teste deinen Skill aus der letzten Übung mit einem bewusst schwierigen Fall (fehlende Angaben, Widersprüche). Wie reagiert der Skill? Schärfe die Anweisung nach."
+  }, {
+    deep: "Im Team werden Skills zu Wissensinfrastruktur: geteilte, versionierte Anweisungen verhindern, dass jede Person ihr eigenes Prompt-Verhalten aufbaut. Wichtig ist Pflege: Verantwortliche, Änderungshistorie und ein Ablaufdatum für veraltete Skills.",
+    exercise: "Entwirf mit Vibe ein Mini-Skill-Regelwerk für dein Team: Wer erstellt, wer prüft, wo abgelegt, wann überprüft? Lass es dir als Checkliste ausgeben."
+  }],
+  m4: [{
+    deep: "Knowledge-Einträge sind strukturierte Fakten, die bei passenden Fragen automatisch mitgeliefert werden. Technisch gesehen erweitern sie den Kontext gezielt um gespeicherte Inhalte. Deshalb wirken sie präziser als lange Chats: gezielte Injektion statt wachsender Verlauf.",
+    exercise: "Speichere 3 Fakten über dein Arbeitsumfeld in Knowledge. Frage danach in einem NEUEN Chat etwas, das diese Fakten braucht. Prüfe: Greift das Modell korrekt zu?"
+  }, {
+    deep: "Custom Instructions verändern das Standardverhalten dauerhaft: Ton, Detailgrad, Sprache, Antwortlänge. Sie werden bei JEDER Anfrage mitgeschickt. Deshalb ist weniger mehr: Zu viele Anweisungen konkurrieren und verwässern sich gegenseitig.",
+    exercise: "Setze eine Anweisung (z. B. 'Antworte immer mit Gliederungspunkten und nenne Risiken'). Teste 5 verschiedene Aufgaben: Wann hilft die Anweisung, wann stört sie?"
+  }, {
+    deep: "Libraries und Projekte ordnen Dokumente thematisch und machen sie durchsuchbar. Statt alles in einen Kontext zu quetschen, wählt das System relevante Ausschnitte aus (Retrieval). Das ist der Kern von RAG: Retrieval-Augmented Generation, die Kombination aus Suche und Sprachmodell.",
+    exercise: "Lege ein Projekt an, lade 3 Dokumente hoch und stelle eine Frage, deren Antwort nur in EINEM Dokument steckt. Prüft das Modell die Quelle richtig?"
+  }, {
+    deep: "Faustregel der Fachleute: Verhalten (wie soll KI antworten) gehört in Anweisungen, Fakten (was ist wahr) in Knowledge, Material (womit arbeitet sie) in Projekte/Libraries, Prozesse (wiederkehrende Abläufe) in Skills. Falsch einsortiertes verschwendet Kontext und Präzision.",
+    exercise: "Sortiere diese 4 Dinge: dein Firmen-Wording, dein Kundenstamm, dein Ablauf für Monatsberichte, deine Tonalität. Leg sie in Vibe an und teste jede Kategorie mit einer realen Frage."
+  }],
+  m5: [{
+    deep: "Connectors sind autorisierte Brücken zu externen Systemen: Sie rufen über definierte Schnittstellen Daten ab und schreiben Ergebnisse zurück. Sicherheitsrelevant: Der Connector legt fest, was das Modell sehen darf, nicht der Chat. Berechtigungsdesign ist hier der Kern.",
+    exercise: "Öffne die Connector-Übersicht und prüfe: Welche Datenquellen wären für deine Arbeit nützlich? Welchenkleinsten Zugriffsstatus bräuchte jeder (nur lesen vs. schreiben)? Notiere deine Grenze."
+  }, {
+    deep: "Geplante Aufgaben kombinieren Trigger (Zeit) mit Aktionen (Prompt + Ziel). Qualität entsteht durch die Prompt-Gestaltung: Wiederverwendbare Aufgaben brauchen vollständige Kontexte, weil bei der Ausführung kein Mensch nachfragen kann.",
+    exercise: "Erstelle eine Test-Aufgabe: 'Fasse jeden Montag um 9 Uhr die wichtigsten 3 Neuigkeiten aus [Thema] in 5 Sätzen zusammen.' Verwende ein ungefährliches Thema und prüfe die erste Ausführung."
+  }, {
+    deep: "Workflows ketten Schritte: Auslöser, Bedingungen, Aktionen, Verzweigungen. Der Wert liegt in der Explizitheit: Jeder Schritt ist benannt und prüfbar, im Gegensatz zu impliziten Abläufen im Chat. Kritisch sind Fehlerpfade: Was passiert, wenn eine Suche leer ausfällt?",
+    exercise: "Skizziere einen Alltags-Workflow von dir (z. B. Meeting-Protokoll) als Kette: Auslöser → Schritt 1 → Schritt 2 → Ergebnis. Frage dich bei jedem Schritt: Kann er fehlschlagen und was dann?"
+  }, {
+    deep: "MCP (Model Context Protocol) ist ein offener Standard, mit dem KI-Modelle mit externen Tools und Datenquellen sprechen, ähnlich wie USB für Peripherie. Für Self-Hosted-Szenarien relevant: eigene Server, eigene Kontrolle, eigener Aufwand für Pflege und Sicherheit.",
+    exercise: "Prüfe: Gibt es für ein System, das du nutzt, bereits einen fertigen Connector? Falls nicht: Beschreibe Vibe dein Szenario und lass dir bewerten, ob MCP der richtige Weg oder ein fertiger Connector die bessere Wahl wäre."
+  }],
+  m6: [{
+    deep: "Datenschutz bei KI-Chats ist Datenverarbeitung im Sinne der DSGVO: Eingaben verlassen dein Gerät und werden serverseitig verarbeitet. Geschäftsgrundlage ist ein Auftragsverarbeitungs-Verhältnis zwischen Anbieter und Unternehmen. Deshalb gelten auch im Chat die Regeln: Zweckbindung, Datenminimierung, Löschkonzept.",
+    exercise: "Mach den Praxis-Test: Schreib 3 typische Arbeitsanfragen auf und markiere, welche personenbezogene oder vertrauliche Daten enthalten wären. Formuliere jede so um, dass sie ohne diese Daten funktioniert."
+  }, {
+    deep: "Teilen und Export sind Schnittstellen nach außen: Ein geteilter Chat transportiert den Inhalt in andere Kontexte, oft ohne Kennzeichnung. Deshalb gilt: Exportieren nur, was der Empfänger wissen darf und brauchen kann.",
+    exercise: "Exportiere einen Chat als Beispiel und prüfe kritisch: Enthält er Daten, die du nicht weitergeben würdest? Was müsstest du schwärzen, bevor du ihn kollegial weiterleitest?"
+  }, {
+    deep: "Team-Einführung von KI ist Change-Management: Der Engpass ist selten die Technik, sondern Vertrauen und Routine. Effektive Lernpfade sind kurz und anwendungsbezogen: eine Anwendung, ein Anwendungsfall, ein Erfolgserlebnis, dann skalieren.",
+    exercise: "Plane deinen persönlichen Lernpfad für das kommende Quartal: 1 Use-Case pro Monat, Messgröße (gesparte Zeit, Qualität), 15 Minuten Wöchentliche Auswertung. Lass den Plan von Vibe als Tabelle strukturieren."
+  }, {
+    deep: "Pläne unterscheiden sich in Kontextlänge, Werkzeugumfang, Rate-Limits und datenschutzrechtlichen Zusagen (z. B. keine Trainingsnutzung). Für Firmen ist letzteres oft wichtiger als Modellgröße: Der beste Modellwert nützt nichts, wenn die Datenlage es verbietet.",
+    exercise: "Vergleiche für deine Situation zwei Stufen (z. B. Free vs. Pro oder Pro vs. Team): Was ändert sich bei Kontext, Tools und Datenschutz? Wo liegt für DEINEN Hauptanwendungsfall der eigentliche Mehrwert?"
+  }],
+  m7: [{
+    deep: "Der eigentliche Produktivitätseffekt von KI liegt nicht im Einzelvorgang, sondern im Flaschenhals-Design: Routine verschwindet, Bewertung und Verantwortung bleiben. Studien zu Assistenzzellen zeigen: Der Zugewinn ist am größten bei gut strukturierten, klaren Aufgaben.",
+    exercise: "Führe ein 2-Wochen-Experiment: Miss bei 3 wiederkehrenden Aufgaben Zeit vorher/nachher. Notiere auch die Qualität subjektiv (1-5). Ehrliche Auswertung: Wo lohnt sich KI, wo nicht?"
+  }, {
+    deep: "Die Risikoforschung kennt drei Kernmechanismen: Automatisierungs-Bias (Menschen folgen KI-Vorschlägen unkritisch), Deskilling (Fähigkeiten verkümmern ohne Übung) und Normalisierung (riskante Nutzung wird zum Standard, bevor Regeln existieren). Alle drei entstehen schleichend, nicht schlagartig.",
+    exercise: "Prüfe dich selbst: Nimm eine letzte KI-Antwort und benenne 3 konkrete Punkte, die du überprüft hast und 3, die du blind übernommen hast. Was müsstest du ändern, um die Blind-Fälle zu prüfen?"
+  }, {
+    deep: "Verantwortliche KI-Nutzung ist strukturiert, nicht moralisch: klare Nutzungsfälle, klare Prüfungen, klare Kennzeichnung. Teams, die KI-Nutzung dokumentieren, verhindern Zuordnungsfehler (was hat wer mit KI gemacht?) und schaffen Vertrauen bei Kundinnen und Vorgesetzten.",
+    exercise: "Entwirf 3 Team-Regeln für eure KI-Nutzung: eine für erlaubt ohne Prüfung, eine für erlaubt mit Prüfung, eine für verboten. Lass die Regeln von Vibe auf Lücken prüfen (Was ist nicht abgedeckt?)."
+  }, {
+    deep: "Erfolgreiche KI-Einführung ist ein Reifeprozess: Einsteigen (Einzelanwendungen), Etablieren (Standards, Skills), Skalieren (Automatisierung, Workflows). Jede Stufe hat eigene Risiken: Einsteigen braucht Mut, Etablieren braucht Disziplin, Skalieren braucht Governance.",
+    exercise: "Ordne dein Team ein: Welche Stufe beschreibt euren Status ehrlich? Was wäre der nächste konkrete Schritt? Lass Vibe daraus einen 90-Tage-Fahrplan mit Meilensteinen erstellen."
+  }]
+};
 
 /* ============ Komponenten ============ */
 
@@ -574,7 +667,31 @@ function ModuleView({
       lineHeight: 1.65,
       color: "#2B2630"
     }
-  }, p)), step === mod.lessons.length - 1 && /*#__PURE__*/React.createElement("div", {
+  }, p)), LESSON_EXTRAS[mod.id] && LESSON_EXTRAS[mod.id][step] && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 16,
+      display: "grid",
+      gap: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#EEF2FB",
+      border: "1px solid #C9D6F2",
+      borderRadius: 12,
+      padding: "13px 16px",
+      fontSize: 13.5,
+      lineHeight: 1.7
+    }
+  }, "\uD83D\uDD0D ", /*#__PURE__*/React.createElement("b", null, "Tiefer bohren:"), " ", LESSON_EXTRAS[mod.id][step].deep), /*#__PURE__*/React.createElement("div", {
+    style: {
+      background: "#EAF6EE",
+      border: "1px solid #BFE3CC",
+      borderRadius: 12,
+      padding: "13px 16px",
+      fontSize: 13.5,
+      lineHeight: 1.7
+    }
+  }, "\uD83E\uDDEA ", /*#__PURE__*/React.createElement("b", null, "Jetzt du:"), " ", LESSON_EXTRAS[mod.id][step].exercise)), step === mod.lessons.length - 1 && /*#__PURE__*/React.createElement("div", {
     style: {
       background: "#FFF6E9",
       border: "1px solid #F2D9A6",
