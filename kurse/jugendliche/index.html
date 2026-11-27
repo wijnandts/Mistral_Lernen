@@ -2,19 +2,17 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibe für Jugendliche (10-16)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Lernkurs</title>
 <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<style>body{margin:0;background:#fff;}</style>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#12100f;}</style>
 </head>
 <body>
 <div id="root"></div>
-<noscript><p style="padding:2em;font-family:sans-serif">Dieser Kurs benötigt JavaScript. Bitte aktiviere JavaScript im Browser.</p></noscript>
+<noscript>Dieser Kurs benötigt JavaScript.</noscript>
 <script>
-if (!window.React || !window.ReactDOM) {
-  document.getElementById("root").innerHTML = '<p style="padding:2em;font-family:sans-serif;color:#B00">React konnte nicht geladen werden (unpkg.com blockiert?). Prüfe deine Internetverbindung oder Netzwerkeinschränkungen.</p>';
-}
+window.addEventListener('error', function(e){ var r=document.getElementById('root'); if(r&&!r.hasChildNodes()){r.innerHTML='<div style="color:#F5F2F0;padding:2rem;font-family:sans-serif">Der Kurs konnte nicht geladen werden. Bitte Seite neu laden (Strg+F5).</div>';} });
 </script>
 <script>
 const {
@@ -42,6 +40,10 @@ const MODULES = [{
     heading: "Wo Vibe Schwächen hat",
     icon: "⚠️",
     body: ["Aktuelle Ereignisse: Vibe weiß nur, was in ihren Trainingsdaten steckt oder was sie per Websuche findet. Ohne Quelle vorsichtig sein.", "Halluzinationen: Vibe kann falsche oder erfundene Fakten total überzeugend vortragen, inklusive erfundener Buchtitel, Zitate und Links.", "Rechnen und Logik: Bei mehrstufigen Aufgaben passieren Fehler. Ergebnisse prüfen!"]
+  }, {
+    heading: "Warum die KI manchmal danebenliegt",
+    icon: "🔍",
+    body: ["Das Modell hat aus Texten gelernt, die Menschen geschrieben haben, mit allen Fehlern, die drinstecken. Schlechte oder einseitige Beispiele im Training führen später zu seltsamen Antworten.", "Außerdem lernt das Modell einmal und bleibt dann stehen: Es hat kein Gedächtnis über Chats hinweg (außer du speicherst etwas extra) und weiß nicht, was gestern in der Welt passiert ist, außer es sucht im Web.", "Merksatz: Die KI ist wie ein sehr belesener Freund, der nie zugibt, wenn er etwas nicht weiß. Deshalb: wichtige Sachen nachprüfen."]
   }],
   funfact: "Vibe und andere KI-Modelle 'halluzinieren' manchmal: Sie erfinden Fakten, klingen dabei aber 100% sicher. Immer checken!",
   quiz: [{
@@ -54,6 +56,11 @@ const MODULES = [{
     options: ["Ein technischer Absturz", "Ein frei erfundener, aber überzeugend klingender Inhalt", "Ein verschwommenes Bild"],
     correct: 1,
     explain: "KI kann Dinge erfinden, die es gar nicht gibt. Wichtige Fakten immer mit echter Quelle prüfen."
+  }, {
+    q: "Warum weiß Vibe nichts von gestern?",
+    options: ["Weil es gestern keinen Strom gab", "Weil das Modell nach dem Training stehen bleibt und nur mit Websuche an Neues kommt", "Weil es nur für Erwachsene gedacht ist"],
+    correct: 1,
+    explain: "Trainiert wird einmal, Aktuelles kommt nur über die Suche dazu."
   }]
 }, {
   id: "j2",
@@ -73,6 +80,10 @@ const MODULES = [{
     heading: "Prompts fürs echte Leben",
     icon: "🧪",
     body: ["Lernen: 'Stell mir 10 Quizfragen zu Kapitel 3 und erkläre meine Fehler.'", "Texte: 'Gib mir ehrliches Feedback zu meinem Aufsatz: Struktur, Argumente, Sprache.'", "Kreativ: 'Schreib einen Songtext über einen stressigen Schultag, Stil: Rap.'"]
+  }, {
+    heading: "Beispiele machen den Unterschied",
+    icon: "🧩",
+    body: ["Profis geben der KI ein Beispiel von dem, was sie wollen: 'Hier ist mein Satz, und hier sind zwei Sätze, wie ich den Stil mag. Schreib im gleichen Stil.' Das funktioniert viel besser als lange Erklärungen.", "Auch praktisch: Zähle auf, was auf keinen Fall fehlen darf ('mindestens 3 Belege, eine Einleitung, ein Fazit'). Die KI hält sich erstaunlich gut an klare Listen.", "Und der wichtigste Trick überhaupt: Der beste Prompt nützt nichts, wenn du das Ergebnis ungeprüft abgibst. Profis lesen immer gegen und fragen nach."]
   }],
   funfact: "Profis nennen das 'Prompt-Engineering'. Manche Firmen zahlen extra für Leute, die KI extrem gut bedienen können.",
   quiz: [{
@@ -85,6 +96,11 @@ const MODULES = [{
     options: ["Neuen Chat starten und hoffen", "Im selben Chat sagen: 'Fass es in 3 Sätzen zusammen'", "Aufgeben"],
     correct: 1,
     explain: "Im selben Chat nachbessern ist der Profi-Move. Kontext bleibt erhalten."
+  }, {
+    q: "Du willst einen Text in deinem eigenen Stil. Was hilft am meisten?",
+    options: ["Hoffen, dass die KI errät, wie du schreibst", "Ein Beispiel von deinem Text dazulegen und sagen: 'So ähnlich'", "Dreimal dasselbe fragen"],
+    correct: 1,
+    explain: "Beispiele sagen der KI mehr als Beschreibungen. Auch Profis arbeiten so."
   }]
 }, {
   id: "j3",
@@ -104,6 +120,10 @@ const MODULES = [{
     heading: "Deine Idee zählt",
     icon: "💡",
     body: ["KI ist ein Werkzeug, wie ein Pinsel oder ein Musikprogramm. Die Idee, das Konzept und der Geschmack kommen von dir.", "Wer nur kopiert, was die KI ausspuckt, lernt nichts und macht nichts Eigenes. Wer KI für eigene Ideen nutzt, geht viel weiter."]
+  }, {
+    heading: "Ehrlich bleiben bei Kreativität",
+    icon: "🤝",
+    body: ["KI-Bilder und -Texte, die du irgendwo zeigst (Schulprojekt, Social Media), sind nicht komplett 'deine' Erfindung. Wenn gefragt wird: sag dazu, dass KI geholfen hat. Das ist kein Makel, das ist Ehrlichkeit.", "Nicht okay: KI Kopien im Stil von lebenden Künstlerinnen und Künstlern 'kopieren' und damit so tun, als wäre es eigenes Werk oder als wäre die Person beteiligt. Auch Styles von echten Menschen nachzubauen, um sie zu täuschen, ist unfair und kann Ärger geben.", "Für die Schule gilt: Kreativ-Aufgaben sollen zeigen, was DU drauf hast. Nutze KI als Ideen-Lieferant und Sparringspartner, aber die finale Arbeit machst du selbst."]
   }],
   funfact: "Bei Filmtrickstudios, Games-Firmen und Verlagen arbeiten heute Leute, die genau diese KI-Werkzeuge professionell beherrschen.",
   quiz: [{
@@ -116,6 +136,11 @@ const MODULES = [{
     options: ["Die KI hat die Idee", "Du: Idee, Geschmack und Entscheidungen kommen von dir, die KI ist das Werkzeug", "Zufall"],
     correct: 1,
     explain: "KI ist der Pinsel, du bist die Person dahinter."
+  }, {
+    q: "Du gibst ein KI-gestütztes Comicprojekt in Kunst ab. Was gehört dazu?",
+    options: ["So tun, als wäre alles handgemacht", "Kurz dazusagen, wo und wie KI geholfen hat", "Gar nichts, das merkt doch keiner"],
+    correct: 1,
+    explain: "Kennzeichnen ist Ehrlichkeit, kein Makel. Und es schützt dich, falls gefragt wird."
   }]
 }, {
   id: "j4",
@@ -135,6 +160,10 @@ const MODULES = [{
     heading: "Regeln deiner Schule",
     icon: "📜",
     body: ["Viele Schulen haben eigene Regeln, was bei KI erlaubt ist. Frag nach, wenn du unsicher bist.", "Wenn du KI genutzt hast (z. B. für Recherche oder Feedback), sei ehrlich dazu. Transparenz schützt dich."]
+  }, {
+    heading: "Wirklich lernen: Die Erklär-Methode",
+    icon: "🔬",
+    body: ["Ein Trick von Profis (Feynman-Methode): Lass dir das Thema erklären, dann erklärst DU es der KI in eigenen Worten zurück. Die KI stellt Rückfragen und zeigt dir, wo du noch Lücken hast.", "Fürs Auswendiglernen: Lass dir aus deinen Notizen Karteikarten machen ('Vorderseite Begriff, Rückseite Definition, 20 Stück'). Dann abdecken, selbst testen, und die Fehler nochmal durchgehen.", "Kurz vor der Prüfung: 'Simulier eine mündliche Prüfung zu Thema X und stell mir 10 Fragen, eine nach der anderen.' Du antwortest, die KI bewertet. Das fühlt sich fast wie echt an und nimmt die Angst."]
   }],
   funfact: "Studien zeigen: Wer KI zum Üben und Verstehen nutzt, lernt oft schneller. Wer nur abschreibt, sitzt bei der Prüfung trotzdem vor leeren Blättern.",
   quiz: [{
@@ -147,6 +176,11 @@ const MODULES = [{
     options: ["Geheim halten", "Offen dazu sein, wenn danach gefragt wird oder es Regeln dazu gibt", "Behaupten, alles sei ohne KI entstanden"],
     correct: 1,
     explain: "Transparenz ist immer die sichere Wahl."
+  }, {
+    q: "Du willst ein Thema wirklich sitzen haben. Was lernt am effektivsten?",
+    options: ["Die KI-Erklärung fünfmal durchlesen", "Der KI das Thema in eigenen Worten erklären und Rückfragen abwarten", "Abschreiben und hoffen"],
+    correct: 1,
+    explain: "Selbst Erklären zeigt Lücken sofort. Lesen fühlt sich nur schneller an."
   }]
 }, {
   id: "j5",
@@ -166,6 +200,10 @@ const MODULES = [{
     heading: "Wenn etwas komisch wird",
     icon: "🆘",
     body: ["KI kann manchmal seltsame, gemeine oder unpassende Antworten geben. Nicht deine Schuld: Screenshot machen, Chat schließen, einer erwachsenen Person zeigen.", "Wenn jemand dich online mit KI-Bildern oder Fake-Profilen belästigt: dokumentieren (Screenshots), blockieren und einer Vertrauensperson oder Lehrkraft melden. In Deutschland ist das strafbar, und es gibt Hilfe."]
+  }, {
+    heading: "Accounts, Passwörter und Betrüger-Tricks",
+    icon: "🗝️",
+    body: ["KI macht Phishing gefährlicher: Betrüger schreiben heute fehlerfreie Mails auf perfekt Deutsch und bauen gefälschte Webseiten, die echten zum Verwechseln ähnlich sehen.", "Deshalb die Grundregeln: Passwörter lang und pro Account verschieden, am besten in einem Passwort-Manager. Links aus Mails nie anklicken, sondern die Adresse selbst eintippen oder über die offizielle App gehen.", "Wenn eine Nachricht Druck macht ('jetzt sofort', 'sonst passiert etwas Schlimmes'): Genau DAS ist ein Warnsignal. Echte Firmen und Behörden drohen nicht in Chats. Erst prüfen, im Zweifel eine erwachsene Person fragen."]
   }],
   funfact: "Fact-Checking ist eine echte Superkraft: Wer Quellen prüfen kann, lässt sich von keinem Fake mehr verrücken.",
   quiz: [{
@@ -178,6 +216,11 @@ const MODULES = [{
     options: ["Eine Frage über dein Lieblingsspiel", "Dein Passwort, Adresse oder persönliche Infos", "Eine Mathefrage"],
     correct: 1,
     explain: "Private Daten bleiben privat. Immer."
+  }, {
+    q: "Eine Mail fordert dich auf, 'JETZT SOFORT' dein Passwort zu bestätigen. Was ist das wahrscheinlichste Warnsignal?",
+    options: ["Die Mail ist zu höflich", "Der Zeitdruck selbst: Echte Stellen drohen nicht in Nachrichten", "Das Firmenlogo fehlt"],
+    correct: 1,
+    explain: "Zeitdruck ist der klassische Betrüger-Hebel. Erst unabhängig prüfen, niemals Hektik-Panik folgen."
   }]
 }, {
   id: "j6",
@@ -197,6 +240,10 @@ const MODULES = [{
     heading: "Chancen, die KI heute schon bietet",
     icon: "🌍",
     body: ["Barrierefreiheit: Sprachmodelle übersetzen und erklären für Menschen mit unterschiedlichem Hintergrund und Vorwissen.", "Medizin und Wissenschaft: KI hilft bei der Entdeckung neuer Medikamente und werten riesige Datenmengen aus.", "Klima und Technik: KI optimiert Energieverbrauch und unterstützt Forschung.", "Aber: Die Technik ist nur so gut wie die Menschen, die sie einsetzen. Deswegen bist du gefragt."]
+  }, {
+    heading: "So bleibst du dran",
+    icon: "🧭",
+    body: ["KI-Tools ändern sich schnell: Was heute neu ist, ist nächsten Monat Standard. Genau deshalb zählt nicht jedes Einzeltool, sondern dass du verstehst, wie die Technik funktioniert und wie man mit ihr umgeht.", "Bleib neugierig: Probiere neue Funktionen einfach aus, frag nach, was andere nutzen, und trau dich, auch mal zu sagen, wenn etwas nicht funktioniert oder unfair ist.", "Und wenn dich ein Thema richtig packt (Roboter, Medizin-KI, Kreativ-Apps): Vertiefe es. Es gibt kaum einen Bereich, in dem KI-Kompetenz in ein paar Jahren kein Vorteil sein wird."]
   }],
   funfact: "Experten sind sich einig: Nicht 'KI gegen Menschen' ist die Zukunft, sondern 'Menschen mit KI gegen Menschen ohne KI-Wissen'.",
   quiz: [{
@@ -209,6 +256,11 @@ const MODULES = [{
     options: ["Nur KI bedienen können, ohne selbst zu denken", "Kritisches Denken + KI-Werkzeuge beherrschen", "Gar nichts mit Technik zu tun haben"],
     correct: 1,
     explain: "Die Kombination aus eigenem Denken und Tool-Kompetenz ist der Zukunftsvorsprung."
+  }, {
+    q: "Die Tools ändern sich ständig. Was zählt deshalb am meisten?",
+    options: ["Nur ein einziges Tool auswendig lernen", "Verstehen, wie KI funktioniert, und neugierig bleiben", "Abwarten, bis sich alles beruhigt"],
+    correct: 1,
+    explain: "Grundverständnis und Neugier überdauern jeden Tool-Hype."
   }]
 }];
 
@@ -738,8 +790,6 @@ function ModuleView({
     }
   }, index + 1 === total ? "Zur Übersicht 🗺️" : "Nächstes Level 🚀")));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
-
 </script>
 </body>
 </html>
