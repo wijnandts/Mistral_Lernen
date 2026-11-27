@@ -12,9 +12,6 @@
 <div id="root"></div>
 <noscript>Dieser Kurs benötigt JavaScript.</noscript>
 <script>
-window.addEventListener('error', function(e){ var r=document.getElementById('root'); if(r&&!r.hasChildNodes()){r.innerHTML='<div style="color:#F5F2F0;padding:2rem;font-family:sans-serif">Der Kurs konnte nicht geladen werden. Bitte Seite neu laden (Strg+F5).</div>';} });
-</script>
-<script>
 const {
   useState,
   useEffect
@@ -484,6 +481,26 @@ function App() {
     }
   }, "Docs & Hilfe: docs.mistral.ai · help.mistral.ai"));
 }
+
+// Deterministische Misch-Reihenfolge fuer Quiz-Optionen (stabil pro Frage)
+function shuffledOrder(n, seedStr) {
+  let h = 0;
+  for (let i = 0; i < seedStr.length; i++) {
+    h = h * 31 + seedStr.charCodeAt(i) >>> 0;
+  }
+  const idx = Array.from({
+    length: n
+  }, (_, i) => i);
+  let s = h || 123456789;
+  for (let i = n - 1; i > 0; i--) {
+    s = s * 1103515245 + 12345 >>> 0;
+    const j = s % (i + 1);
+    const t = idx[i];
+    idx[i] = idx[j];
+    idx[j] = t;
+  }
+  return idx;
+}
 function ModuleView({
   mod,
   index,
@@ -610,7 +627,8 @@ function ModuleView({
       gap: 8,
       flexWrap: "wrap"
     }
-  }, q.options.map((opt, oi) => {
+  }, shuffledOrder(q.options.length, mod.id + "-" + qi).map(oi => {
+    const opt = q.options[oi];
     const selected = answers[qi] === oi;
     let bg = "#fff",
       border = "1px solid #E0D9D4";
