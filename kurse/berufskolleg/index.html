@@ -118,7 +118,7 @@ const MODULES = [{
   }, {
     heading: "Was Vibe an der Schule kann",
     icon: "🎒",
-    body: ["Lernen: 'Erklär mir [Thema] in 3 Stufen: kurz, ausführlich, mit Beispiel.' 'Stell mir 10 Prüfungsfragen zu meinen Notizen.'", "Struktur: Gliederungen, Mindmap-Ideen, Vortragsaufbau, Zeitpläne für Facharbeiten.", "Sprachen: Korrektur und Style-Feedback für Englisch, Niederländisch, Spanisch, Für Bewerbungen und Emails im Beruf."]
+    body: ["Lernen: 'Erklär mir [Thema] in 3 Stufen: kurz, ausführlich, mit Beispiel.' 'Stell mir 10 Prüfungsfragen zu meinen Notizen.'", "Struktur: Gliederungen, Mindmap-Ideen, Vortragsaufbau, Zeitpläne für Facharbeiten.", "Sprachen: Korrektur und Stil-Feedback für Englisch, Niederländisch, Spanisch, für Bewerbungen und E-Mails im Beruf."]
   }],
   fact: "Prompt-Engineering ist eine gefragte Zusatzqualifikation. Manche Firmen schulen inzwischen alle Mitarbeitenden im KI-Prompting.",
   quiz: [{
@@ -137,12 +137,12 @@ const MODULES = [{
   title: "KI in deinem Bildungsgang",
   emoji: "🧭",
   color: "#2E9E5B",
-  intro: "Konkrete Einsatzorte für Berufsschule, FOS, HBFS und Gymnasium.",
+  intro: "Konkrete Einsatzorte für alle Bildungsgänge.",
   gangSpecific: true,
   lessons: [{
     heading: "Berufliche Praxis",
     icon: "🔧",
-    body: ["Hier zeigt dir der Kurs passende Einsatzorte für genau deinen Bildungsgang (siehe Karten unten).", "Gemeinsamer Nenner aller Bildungsgänge: KI hilft beim Strukturieren, Erklären, Üben und Formulieren. Die fachliche Substanz und die Verantwortung bleiben bei dir."]
+    body: ["Hier zeigt dir der Kurs passende Einsatzorte für deinen Bildungsgang (siehe Karten unten). Wenn du noch keinen Bildungsgang gewählt hast, kannst du das in der Übersicht jederzeit nachholen.", "Gemeinsamer Nenner aller Bildungsgänge: KI hilft beim Strukturieren, Erklären, Üben und Formulieren. Die fachliche Substanz und die Verantwortung bleiben bei dir."]
   }, {
     heading: "Ehrlich arbeiten",
     icon: "⚖️",
@@ -334,7 +334,7 @@ function App() {
       border: "none",
       cursor: "pointer"
     }
-  }, gang ? "Weiterspringen 🚀" : "Bildungsgang wählen 👇")) : screen === "gang" ? /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+  }, gang ? "Weiter geht's 🚀" : "Bildungsgang wählen 👇")) : screen === "gang" ? /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     style: {
       fontSize: 20,
       marginTop: 0
