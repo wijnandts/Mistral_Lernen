@@ -393,6 +393,7 @@ function App() {
       }
     }, m.intro));
   }))) : /*#__PURE__*/React.createElement(ModuleView, {
+    key: mod.id,
     mod: mod,
     index: current,
     total: MODULES.length,
@@ -679,7 +680,6 @@ function ModuleView({
     }
   }, index + 1 === total ? "Kurs beenden" : "Nächstes Modul →")));
 }
-ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
 
 </script>
