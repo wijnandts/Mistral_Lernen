@@ -4,16 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KI-Lernkurs</title>
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#12100f;}</style>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#12100f;color:#F5F2F0;}</style>
 </head>
 <body>
 <div id="root"></div>
 <noscript>Dieser Kurs benötigt JavaScript.</noscript>
 <script>
-window.addEventListener('error', function(e){ var r=document.getElementById('root'); if(r&&!r.hasChildNodes()){r.innerHTML='<div style="color:#F5F2F0;padding:2rem;font-family:sans-serif">Der Kurs konnte nicht geladen werden. Bitte Seite neu laden (Strg+F5).</div>';} });
+function zeigeFehler(msg) {
+  var r = document.getElementById('root');
+  if (r && !r.hasChildNodes()) {
+    r.innerHTML = '<div style="padding:2rem;maxWidth:600px;lineHeight:1.6"><b style="color:#FF7A59">Der Kurs konnte nicht geladen werden.</b><br><span style="fontSize:13px;opacity:0.9">' + msg + '</span></div>';
+  }
+}
+window.addEventListener('error', function(e) { zeigeFehler((e.message || 'Unbekannter Fehler') + (e.filename ? ' — ' + e.filename + ':' + e.lineno : '')); });
+window.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    var r = document.getElementById('root');
+    if (r && !r.hasChildNodes()) zeigeFehler('Die Kurs-App wurde nicht gestartet. Bitte mit Strg+F5 neu laden und Fehlermeldung an uns melden.');
+  }, 2500);
+});
 </script>
+<script src="../../vendor/react.js"></script>
+<script src="../../vendor/rdom_1.js"></script>
+<script src="../../vendor/rdom_2.js"></script>
+<script src="../../vendor/rdom_3.js"></script>
 <script src="app_1.js"></script>
 <script src="app_2.js"></script>
 </body>
